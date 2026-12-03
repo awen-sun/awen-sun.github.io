@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 实践 — Awen</title>
+<meta name="description" content="Awen 的 AI 实践：把 AI 当作投研的放大器——用在工作流、文本分析与产品化输出上，并持续记录。">
+<meta name="theme-color" content="#fcfcfe">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/main.js"></script>
+</head>
+<body data-page="ai">
+<div id="highlight-gradient"></div>
+<div class="shell">
+
+  <header class="site-header" id="siteHeader">
+    <a href="index.html" class="brand" aria-label="首页">Awen<span class="dot">.</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-link" data-nav="index" href="index.html">故事</a>
+      <a class="nav-link" data-nav="experience" href="experience.html">经历</a>
+      <a class="nav-link" data-nav="writing" href="writing.html">写作</a>
+      <a class="nav-link" data-nav="ai" href="ai.html">AI 实践</a>
+      <a class="nav-link" data-nav="about" href="about.html">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="切换深浅主题" title="切换深浅色">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileNav" aria-label="手机主导航">
+      <a class="nav-link" data-nav="index" href="index.html">故事</a>
+      <a class="nav-link" data-nav="experience" href="experience.html">经历</a>
+      <a class="nav-link" data-nav="writing" href="writing.html">写作</a>
+      <a class="nav-link" data-nav="ai" href="ai.html">AI 实践</a>
+      <a class="nav-link" data-nav="about" href="about.html">关于</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head reveal">
+      <h1>AI 实践</h1>
+      <p>我把 AI 当作<strong>投研的放大器</strong>：信息搜集、文本结构化、报告产出的流程交给 AI 工作流，判断和决策留给人。这一页持续记录我用 AI 做出来的东西。</p>
+    </div>
+
+    <section class="reveal" style="margin-top:2.5rem">
+      <div class="sec-head"><h2>怎么用 AI</h2><span class="en">/ Workflow</span></div>
+
+      <div class="docrow">
+        <div class="doclabel">工作流分类</div>
+        <div class="docbody">
+          <p>对照投研的工作链条，我把 AI 落在四类环节上，每类的问题定义和产出标准都不同：</p>
+          <ul class="award-list" style="max-width:46rem">
+            <li><span><strong>信息获取：</strong>行业情报搜集、mapping、多语言资料初筛</span><span class="lvl">交给 AI</span></li>
+            <li><span><strong>结构化处理：</strong>文本分析、纪要整理、数据清洗与报告排版</span><span class="lvl">交给 AI</span></li>
+            <li><span><strong>产出实现：</strong>从数据到网页 / 工具的快速落地（见下方作品）</span><span class="lvl">AI 驱动</span></li>
+            <li><span><strong>判断与决策：</strong>因果推断、估值假设取舍、对人的定性判断</span><span class="lvl">留给人</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="docrow">
+        <div class="doclabel">AI Tool Set<br><span style="font-size:.82rem;font-weight:500;color:hsl(var(--muted-foreground))">分工矩阵</span></div>
+        <div class="docbody">
+          <p>不是一个工具打天下，而是一套<strong>互相衔接的分工体系</strong>——常驻 Agent 做总调度，专科工具各司其职：</p>
+          <table class="tool-table">
+            <thead><tr><th>工具</th><th>干什么</th></tr></thead>
+            <tbody>
+              <tr><td>常驻 Agent</td><td>总调度：任务拆解 → 执行 → 复核；跨会话记忆，保持工作延续性</td></tr>
+              <tr><td>通用大模型</td><td>深度分析与写作：框架设计、论证打磨、代码生成</td></tr>
+              <tr><td>浏览器 / 搜索 Agent</td><td>网页调研、资料抓取与截图核验，替代人工翻页</td></tr>
+              <tr><td>文档 / 表格引擎</td><td>直接读写 docx / xlsx：研报排版、数据整理、公式校验</td></tr>
+              <tr><td>邮件通道</td><td>收件箱监控、投递邮件起草与附件准备</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:.8rem">集合方式：以 Agent 为入口，按任务自动路由到对应工具——我描述目标和验收标准，AI 自己选路径。</p>
+        </div>
+      </div>
+
+      <div class="docrow">
+        <div class="doclabel">Skill<br><span style="font-size:.82rem;font-weight:500;color:hsl(var(--muted-foreground))">技能包</span></div>
+        <div class="docbody">
+          <p>把可复用的能力沉淀成<strong>技能包（Skill）</strong>，像装插件一样挂到 Agent 上——用一个配置文件定义触发条件、工作流程和输出规范，下次一句话就能调用。</p>
+          <div>
+            <span class="keyline">邮件收发</span><span class="keyline">公众号 / 全网检索</span><span class="keyline">记忆与知识库</span>
+            <span class="keyline">每周研究摘要</span><span class="keyline">文档转换</span><span class="keyline">日程与会议</span>
+          </div>
+          <p style="margin-top:.8rem">价值在于<strong>积累</strong>：每沉淀一个 Skill，之后同类任务的边际成本趋近于零。</p>
+        </div>
+      </div>
+
+      <div class="docrow">
+        <div class="doclabel">自动化任务</div>
+        <div class="docbody">
+          <p>定时任务 + 台账 + 历史复核，让流程不需要我盯着也在转：</p>
+          <ul class="award-list" style="max-width:46rem">
+            <li><span><strong>每日资讯收集：</strong>每天 09:00 自动汇总邮箱与公开渠道的岗位 / 行业情报，出一份早报</span></li>
+            <li><span><strong>历史结论复核：</strong>定期梳理过往对话里搜集的资料与结论，交叉验证、避免重复劳动</span></li>
+            <li><span><strong>工作进展台账：</strong>单一状态源记录每个项目的进展与下一步，跨会话可追溯</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="sec-head"><h2>作品陈列</h2><span class="en">/ Selected Work</span></div>
+      <p class="sec-sub">挑最能体现实力的例子。以下每张卡片都可以放截图、链接或现场说明。</p>
+      <div class="card-grid">
+
+        <div class="info-card">
+          <div class="row"><h3>求职情报 & 投递管理系统</h3><span class="date">2026.09 起 · 持续运行</span></div>
+          <div class="sub">常驻 Agent + Skill + 定时任务的组合工作台</div>
+          <ul>
+            <li>每天 09:00 自动汇总邮箱与公开渠道的岗位情报出早报；跨会话记忆复核历史调研结论，避免重复搜索。</li>
+            <li>投递邮件由 AI 按岗位定制到「一键可发」，但<strong>发送决策始终在人</strong>；台账记录每个投递节点与跟进状态。</li>
+            <li>这是一个把「资讯收集 → 复核 → 决策 → 追踪」全链条 AI 化的真人肉身实验。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="row"><h3>Awen's Portfolio · 本站</h3><span class="date">2026.11</span></div>
+          <div class="sub">AI Agent 驱动的多页站点：从设计到部署</div>
+          <ul>
+            <li>用 AI Agent 完成全流程：逆向解析参考站点的设计系统（配色 / 排版 / 组件）、规划多页信息架构、生成全站代码并部署上线。</li>
+            <li>人的部分：定内容策略与故事线，把关每一处细节——这就是我理解的"AI 放大器"用法。</li>
+          </ul>
+          <p style="margin:.8rem 0 0"><a class="jlink" href="index.html">你现在看到的就是它 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+
+        <div class="info-card">
+          <div class="row"><h3>Vibe Coding 工作台</h3><span class="date">规划中</span></div>
+          <div class="sub">面向投研场景的轻量工具</div>
+          <ul>
+            <li>候选方向：行业情报聚合面板 / 财报数据自动核验 / 研报图表生成器——用自然语言驱动，把重复劳动压到分钟级。</li>
+            <li>待补充：需求定义、截图或在线 demo。</li>
+          </ul>
+          <p style="margin:.8rem 0 0"><span class="demo-note">占位作品 · 做出来后替换本卡片</span></p>
+        </div>
+
+      </div>
+      <p style="margin-top:1.2rem;font-size:.85rem;color:hsl(var(--muted-foreground))">新作品直接复制一张 <code>info-card</code> 卡片改内容即可；AI 实践的文章笔记会同步显示在下方列表。</p>
+    </section>
+
+    <section class="reveal">
+      <div class="sec-head"><h2>AI 笔记 <span style="font-size:1rem;font-weight:500;color:hsl(var(--muted-foreground))">(<span id="aiPostCount">—</span>)</span></h2><span class="en">/ Notes</span></div>
+      <div class="post-list" id="aiPostList"><a class="post-card" href="post.html?id=llm-in-investing">
+    <div class="meta"><span class="cat">AI 实践</span><span>·</span><span>2026-08-18</span><span>·</span><span>11 min</span></div>
+    <h3>用 LLM 做投研：我能用它做什么，不能做什么</h3>
+    <p class="excerpt">从信息搜集、会议纪要到初筛研报，AI 工具正在重塑投研工作流。但哪些环节仍然必须 human in the loop？</p>
+    <div class="post-tags"><span>LLM</span><span>投研工具</span><span>效率</span></div>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </a></div><!-- /aiPostList -->
+    </section>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> Awen · 用好奇心驱动，用证据说话。</span>
+      <span>结构参考 <a href="https://axi404.top/" target="_blank" rel="noopener">Axi's Blog</a> · Made with care</span>
+    </footer>
+  </main>
+</div>
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+</body>
+</html>
