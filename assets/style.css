@@ -332,6 +332,17 @@ html.dark .filter[aria-pressed="true"]{color:hsl(240 10% 10%);}
 .to-top:hover{color:hsl(var(--primary));border-color:hsl(var(--primary));transform:translateY(-2px);}
 .to-top svg{width:1.1rem;height:1.1rem;}
 
+/* --- Cursor field: a restrained radar / energy halo on fine pointers --- */
+.cursor-field-ready{cursor:none;}
+.cursor-field-ready a,.cursor-field-ready button{cursor:none;}
+.cursor-field{position:fixed;inset:0;z-index:100;pointer-events:none;}
+.cursor-field__halo,.cursor-field__dot{position:fixed;left:0;top:0;pointer-events:none;transform:translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0);}
+.cursor-field__halo{width:3.3rem;height:3.3rem;margin:-1.65rem 0 0 -1.65rem;border:1px solid hsl(var(--primary) / .28);border-radius:50%;background:radial-gradient(circle,hsl(var(--primary) / .09),transparent 68%);transition:transform .16s ease-out,border-color .25s ease,background .25s ease;}
+.cursor-field__dot{width:.34rem;height:.34rem;margin:-.17rem 0 0 -.17rem;border-radius:50%;background:hsl(var(--primary));box-shadow:0 0 0 .28rem hsl(var(--primary) / .1),0 0 1rem hsl(var(--primary) / .45);transition:transform .04s linear;}
+.cursor-ripple{position:fixed;z-index:101;width:1rem;height:1rem;margin:-.5rem 0 0 -.5rem;border:1px solid hsl(var(--primary) / .55);border-radius:50%;pointer-events:none;animation:cursor-ripple .65s ease-out forwards;}
+@keyframes cursor-ripple{from{opacity:.65;transform:scale(.5)}to{opacity:0;transform:scale(5)}}
+html.dark .cursor-field__halo{background:radial-gradient(circle,hsl(var(--primary) / .12),transparent 68%);}
+
 /* --- Reveal animation --- */
 .reveal{opacity:0;transform:translateY(1.3rem);transition:opacity .6s ease,transform .6s ease;}
 .reveal.visible{opacity:1;transform:none;}

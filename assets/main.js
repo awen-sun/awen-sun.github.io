@@ -91,9 +91,44 @@ const ARTICLES = [
   }
 ];
 
+/* ---------- Cursor field: desktop-only, subtle research-radar effect ---------- */
+function initCursorField(){
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reduced) return;
+
+  const field = document.createElement('div');
+  field.className = 'cursor-field';
+  field.setAttribute('aria-hidden', 'true');
+  field.innerHTML = '<span class="cursor-field__halo"></span><span class="cursor-field__dot"></span>';
+  document.body.appendChild(field);
+  document.body.classList.add('cursor-field-ready');
+
+  let x = -100, y = -100, raf = 0;
+  function move(e){
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => {
+      field.style.setProperty('--cursor-x', `${x}px`);
+      field.style.setProperty('--cursor-y', `${y}px`);
+      raf = 0;
+    });
+  }
+  function ripple(e){
+    const wave = document.createElement('span');
+    wave.className = 'cursor-ripple';
+    wave.style.left = `${e.clientX}px`;
+    wave.style.top = `${e.clientY}px`;
+    document.body.appendChild(wave);
+    wave.addEventListener('animationend', () => wave.remove(), { once: true });
+  }
+  window.addEventListener('pointermove', move, { passive: true });
+  window.addEventListener('pointerdown', ripple, { passive: true });
+}
+
 /* ---------- Shared UI behavior ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
+  initCursorField();
 
   // Theme
   const themeBtn = document.getElementById("themeBtn");
