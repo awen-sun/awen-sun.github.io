@@ -211,7 +211,39 @@ document.addEventListener("DOMContentLoaded", () => {
   initWritingPage();
   initAIPage();
   initPostPage();
+  initResearchAtlas();
 });
+
+/* ---------- Interactive research atlas ---------- */
+function initResearchAtlas(){
+  const atlas = document.getElementById("research-track");
+  if (!atlas) return;
+  const buttons = atlas.querySelectorAll(".atlas-node");
+  const title = document.getElementById("atlasDetailTitle");
+  const status = document.getElementById("atlasDetailStatus");
+  const summary = document.getElementById("atlasDetailSummary");
+  const link = document.getElementById("atlasDetailLink");
+  if (!title || !status || !summary || !link) return;
+
+  buttons.forEach(button => button.addEventListener("click", () => {
+    buttons.forEach(node => {
+      const selected = node === button;
+      node.classList.toggle("is-selected", selected);
+      node.setAttribute("aria-pressed", String(selected));
+    });
+    title.textContent = button.dataset.topic || "";
+    status.textContent = button.dataset.status || "";
+    summary.textContent = button.dataset.summary || "";
+    if (button.dataset.link){
+      link.href = button.dataset.link;
+      link.textContent = button.dataset.linkLabel || "查看相关经历";
+      link.insertAdjacentHTML("beforeend", ' <span aria-hidden="true">↗</span>');
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
+  }));
+}
 
 /* ---------- Writing list page ---------- */
 function postCardHTML(a){

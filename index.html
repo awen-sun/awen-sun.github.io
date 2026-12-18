@@ -72,7 +72,12 @@
     <section id="education" class="reveal">
       <div class="sec-head"><span class="section-no">01</span><h2>教育背景</h2><span class="en">/ Education</span></div>
       <div class="docrow">
-        <div class="doclabel">中山大学 · 国际金融学院</div>
+        <div class="doclabel school-label">
+          <span>中山大学</span>
+          <a class="school-mark" href="https://www.sysu.edu.cn/" target="_blank" rel="noopener" aria-label="访问中山大学官网">
+            <img src="assets/sysu-emblem.png" alt="中山大学校徽" width="48" height="48">
+          </a>
+        </div>
         <div class="docbody">
           <p><strong>金融学 · 本科（已保研，2027.09 入学读研）</strong>　2023.09–2027.06　GPA 3.9/4　雅思 7.0 / 六级 596</p>
           <p>荣誉：校级二等奖学金 ×2（专业前 8%）· 外语优秀专项奖学金 ×2</p>
@@ -97,7 +102,7 @@
           <div class="jno">02 · 下沉到技术与公司</div>
           <h3>走进光伏、储能与 AI 电源</h3>
           <div class="jmeta">申万宏源 · 新能源电新组 · 2025.11–2026.03</div>
-          <p class="jdesc">独立产出 3 篇公司深度，覆盖隆基、禾迈、麦格米特；研究太空光伏、AI 服务器电源。开始从"政策驱动"转向"技术路线 + 第二增长曲线"的产业判断。</p>
+          <p class="jdesc">独立产出 3 篇公司深度，覆盖隆基、禾迈、麦格米特；开展太空光伏系列研究，并跟踪 AI 服务器电源。开始从"政策驱动"转向"技术路线 + 第二增长曲线"的产业判断。</p>
         </div>
         <div class="jstep">
           <div class="jno">03 · 学术锚点</div>
@@ -117,40 +122,69 @@
     </section>
 
     <section id="research-track" class="reveal">
-      <div class="sec-head"><span class="section-no">03</span><h2>研究拓展路径</h2><span class="en">/ Research Track</span></div>
-      <p class="sec-sub">从中国台湾 AIDC 散热切入，串联供配电与服务器，继续向芯片和先进封装延伸。</p>
-      <div class="track-grid" aria-label="个人研究顺序：散热、供配电、服务器、半导体；不是产业链供货方向">
-        <a class="track-card is-active" href="experience.html#taiwan-aidc-work">
-          <div class="track-no">01</div>
-          <span class="track-status">首篇已公开</span>
-          <h3>AIDC 散热</h3>
-          <p>台湾产业定位 · 一次侧与二次侧 · 冷板 / CDU</p>
-          <span class="track-link">查看公开节选 ↗</span>
-        </a>
-        <a class="track-card" href="experience.html">
-          <div class="track-no">02</div>
-          <span class="track-status">已有研究积累</span>
-          <h3>供配电</h3>
-          <p>服务器电源 · BBU · 电力电子与机柜供电</p>
-          <span class="track-link">券商实习研究 · 原稿不公开</span>
-        </a>
-        <div class="track-card is-planned">
-          <div class="track-no">03</div>
-          <span class="track-status">待系统化整理</span>
-          <h3>AI 服务器</h3>
-          <p>台系 ODM · 整柜集成 · 芯片与基础设施协同</p>
-          <span class="track-link">从已有产业链梳理继续展开</span>
+      <div class="sec-head"><span class="section-no">03</span><h2>我的研究图谱</h2><span class="en">/ Research Atlas</span></div>
+      <p class="sec-sub">能源转型与 AIDC 基础设施，是来自不同经历的并列覆盖；点击节点，可查看对应的研究积累与经历。</p>
+
+      <div class="atlas-lens" aria-label="研究视角：从硬件和技术观察软件平台及终端需求">
+        <div class="atlas-lens-head"><span>研究视角</span><span>从产业实际问题出发</span></div>
+        <div class="atlas-lens-flow" aria-label="硬件与技术、软件与平台、终端需求">
+          <span>硬件 / 技术</span><i aria-hidden="true">→</i><span>软件 / 平台</span><i aria-hidden="true">→</i><span>终端需求</span>
         </div>
-        <div class="track-card is-planned">
-          <div class="track-no">04</div>
-          <span class="track-status">计划拓展</span>
-          <h3>半导体</h3>
-          <p>芯片设计 · 制造 · 先进封装与关键材料</p>
-          <span class="track-link">沿台湾产业链向上延伸</span>
+        <p>以硬件与技术为入口，继续观察软件 / 平台适配和终端需求；这是贯穿研究的提问方式，并不代表每个环节都已系统覆盖。</p>
+      </div>
+
+      <div class="atlas-groups">
+        <div class="atlas-group" aria-labelledby="atlasEnergyTitle">
+          <div class="atlas-group-head"><span class="atlas-index">01</span><div><h3 id="atlasEnergyTitle">能源转型</h3><p>由券商研究、课题研究与投资项目形成的交叉覆盖</p></div></div>
+          <div class="atlas-nodes" role="group" aria-label="选择能源转型赛道，查看研究与经历">
+            <button class="atlas-node is-selected" type="button" aria-pressed="true" aria-controls="atlasDetail" data-topic="光伏" data-status="公司深度" data-summary="在申万宏源新能源电新组完成隆基绿能、禾迈股份等公司深度研究，形成公司研究基础。" data-link="experience.html" data-link-label="查看相关经历">
+              <span class="atlas-node-no">ENERGY / 01</span><strong>光伏</strong><span class="atlas-node-status">公司研究</span>
+            </button>
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="太空光伏" data-status="系列专题研究" data-summary="在申万宏源开展太空光伏系列研究，关注无银化、HJT、钙钛矿等技术路线及其商业化判断。" data-link="experience.html" data-link-label="查看相关经历">
+              <span class="atlas-node-no">ENERGY / 02</span><strong>太空光伏</strong><span class="atlas-node-status">系列专题研究</span>
+            </button>
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="储能" data-status="券商研究 / 投资项目" data-summary="既有申万宏源行业研究，也在珠海科创投参与全钒液流电池项目研究与模型分析。" data-link="experience.html" data-link-label="查看相关经历">
+              <span class="atlas-node-no">ENERGY / 03</span><strong>储能</strong><span class="atlas-node-status">研究与项目实践</span>
+            </button>
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="核能" data-status="投资项目研究" data-summary="在珠海科创投参与水冷小堆项目研究，覆盖技术路线、竞争格局与投资测算。" data-link="experience.html" data-link-label="查看相关经历">
+              <span class="atlas-node-no">ENERGY / 04</span><strong>核能</strong><span class="atlas-node-status">水冷小堆项目</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="atlas-group" aria-labelledby="atlasComputeTitle">
+          <div class="atlas-group-head"><span class="atlas-index">02</span><div><h3 id="atlasComputeTitle">AIDC 基础设施</h3><p>从数据中心用能到服务器系统的多环节研究</p></div></div>
+          <div class="atlas-nodes" role="group" aria-label="选择 AIDC 基础设施赛道，查看研究与经历">
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="数据中心用能" data-status="课题组阶段性研究" data-summary="在中山大学国家社科基金课题组参与数据中心柔性负荷调节与激励机制的阶段性研究。" data-link="experience.html#research" data-link-label="查看科研经历">
+              <span class="atlas-node-no">AIDC / 01</span><strong>数据中心用能</strong><span class="atlas-node-status">课题组研究</span>
+            </button>
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="供配电" data-status="券商研究积累" data-summary="在申万宏源跟踪 AI 服务器电源，关注服务器供电与电力电子相关环节。" data-link="experience.html" data-link-label="查看相关经历">
+              <span class="atlas-node-no">AIDC / 02</span><strong>供配电</strong><span class="atlas-node-status">服务器电源研究</span>
+            </button>
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="热管理" data-status="专题研究 / 公开节选" data-summary="在美的集团独立负责海外 AIDC 热管理专题；已公开台湾 AIDC 散热产业链研究节选。" data-link="experience.html#taiwan-aidc-work" data-link-label="查看公开研究节选">
+              <span class="atlas-node-no">AIDC / 03</span><strong>热管理</strong><span class="atlas-node-status">专题与公开节选</span>
+            </button>
+            <button class="atlas-node" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="AI 服务器" data-status="产业链研究" data-summary="通过台湾 AIDC 公开节选梳理台系服务器 ODM、散热部件与系统集成的产业位置。" data-link="experience.html#taiwan-aidc-work" data-link-label="查看公开研究节选">
+              <span class="atlas-node-no">AIDC / 04</span><strong>AI 服务器</strong><span class="atlas-node-status">ODM 与系统链条</span>
+            </button>
+          </div>
         </div>
       </div>
-      <div class="track-footer"><span>箭头表示研究拓展顺序，不是供应链方向。以硬件为起点，逐步连接软件与终端需求。</span><strong>未完待续 / In progress</strong></div>
-      <p class="track-foundation">既有研究基础：新能源、光伏、储能、太空光伏与公司深度研究。已公开作品见<a href="experience.html#selected-work">精选作品</a>。</p>
+
+      <div class="atlas-detail" id="atlasDetail" aria-live="polite">
+        <div class="atlas-detail-label"><span>节点详情</span><span id="atlasDetailStatus">公司深度</span></div>
+        <div class="atlas-detail-copy"><h3 id="atlasDetailTitle">光伏</h3><p id="atlasDetailSummary">在申万宏源新能源电新组完成隆基绿能、禾迈股份等公司深度研究，形成公司研究基础。</p></div>
+        <a id="atlasDetailLink" href="experience.html">查看相关经历 <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="atlas-continuation">
+        <div class="atlas-continuation-copy"><span class="atlas-next-label">继续向上关注</span><h3>从算力基础设施向芯片相关环节延伸</h3><p>沿 AIDC 服务器与系统需求，进一步观察芯片设计、制造与先进封装；这是后续研究方向，不代表已经系统覆盖。</p></div>
+        <button class="atlas-node atlas-node--planned" type="button" aria-pressed="false" aria-controls="atlasDetail" data-topic="半导体" data-status="初步接触 · 待系统研究" data-summary="曾看过半导体相关 BP，尚未系统撰写研究报告；后续计划继续梳理芯片设计、制造与先进封装。" data-link="" data-link-label="">
+          <span class="atlas-node-no">NEXT / 01</span><strong>半导体</strong><span class="atlas-node-status">看过 BP · 未系统写报告</span>
+        </button>
+      </div>
+
+      <div class="atlas-footer"><span>能源与 AIDC 为并列研究领域；图中关系表示个人研究拓展与问题连接，不等于单一产业链或供应链方向。</span><strong>未完待续 / In progress</strong></div>
     </section>
 
     <section id="stats" class="reveal">
@@ -163,28 +197,26 @@
       </div>
     </section>
 
-    <section class="reveal">
-      <div class="sec-head"><span class="section-no">05</span><h2>近期在写</h2><span class="en">/ Featured</span></div>
-      <div class="post-list" id="featuredList"><a class="post-card" href="post.html?id=aidc-flexibility">
-    <div class="meta"><span class="cat">行业与赛道</span><span>·</span><span>2026-11-10</span><span>·</span><span>12 min</span></div>
-    <h3>算电协同：数据中心柔性负荷参与电网调节的激励机制</h3>
-    <p class="excerpt">当算力成为新的用电大户，数据中心能否从「被动负荷」变成「灵活调节资源」？用多阶段博弈刻画电网与数据中心的激励相容条件。</p>
-    <div class="post-tags"><span>能源</span><span>算电协同</span><span>博弈论</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a><a class="post-card" href="post.html?id=newenergy-framework">
-    <div class="meta"><span class="cat">投资认知</span><span>·</span><span>2026-09-30</span><span>·</span><span>15 min</span></div>
-    <h3>一级市场看新能源：我的投资框架与跟踪清单</h3>
-    <p class="excerpt">从技术路线、成本曲线、政策催化到竞争格局，梳理一套自己跟踪新能源与硬科技项目的方法论。</p>
-    <div class="post-tags"><span>投资框架</span><span>新能源</span><span>硬科技</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a><a class="post-card" href="post.html?id=why-ai-energy">
-    <div class="meta"><span class="cat">思考随笔</span><span>·</span><span>2026-09-05</span><span>·</span><span>6 min</span></div>
-    <h3>为什么我把研究重心放在 AI 与能源的交叉点</h3>
-    <p class="excerpt">算力扩张背后是电力系统的约束。记录一次方向选择背后的思考：从绿色金融到算电协同，问题是如何一步步变具体的。</p>
-    <div class="post-tags"><span>随笔</span><span>方向选择</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a></div><!-- /featuredList -->
-      <p style="margin-top:1.4rem"><a class="chip" href="writing.html">查看全部文章 →</a></p>
+    <section id="content-lines" class="reveal">
+      <div class="sec-head"><span class="section-no">05</span><h2>近期在写</h2><span class="en">/ Content Lines</span></div>
+      <p class="sec-sub">以真实覆盖与实践为起点，持续整理赛道知识、投资判断与 AI 认识。</p>
+      <div class="content-lines">
+        <a class="content-line-card" href="experience.html#selected-work">
+          <span class="content-line-no">01 / INDUSTRY</span><h3>已覆盖赛道知识</h3>
+          <p>围绕光伏、储能、核能与 AIDC 基础设施，记录技术路线、产业结构和商业化问题。</p>
+          <span class="content-line-link">看经历与研究作品 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="content-line-card" href="writing.html#filters">
+          <span class="content-line-no">02 / INVESTING</span><h3>投资框架</h3>
+          <p>从技术路线、市场空间、竞争格局与回报机制出发，迭代一级市场的项目判断方法。</p>
+          <span class="content-line-link">看投资认知与文章 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="content-line-card" href="ai.html#ai-notes">
+          <span class="content-line-no">03 / AI</span><h3>AI 认知与实践</h3>
+          <p>在 AI 实践页持续记录技术演进、模型能力边界及其与投研工作的结合。</p>
+          <span class="content-line-link">看 AI 实践与笔记 <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
     </section>
 
     <footer class="site-footer">
@@ -196,12 +228,4 @@
 <button class="to-top" id="toTop" aria-label="回到顶部">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"></path></svg>
 </button>
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-  var f = document.getElementById('featuredList');
-  if (f) f.innerHTML = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date)).slice(0,3).map(postCardHTML).join('');
-});
-</script>
-
-
 </body></html>
