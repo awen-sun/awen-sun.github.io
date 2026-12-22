@@ -5,56 +5,56 @@
     {
       title: "定思路框架",
       role: "人 + Gemini（规划）",
-      tools: "人先结合任务阅读研报、与带教讨论，确定研究问题与边界；Gemini 协助梳理思路、补出候选目录。Gemini 负责规划协助，不替人做方向取舍。",
-      input: "用户任务原文、已知背景、带教讨论和可用研报；如材料缺失，先列为待补项。",
-      output: "待确认的研究问题、范围边界、章节目录和关键问题清单；必要时回到此站重定框架。",
-      human: "确认研究对象、问题定义、时间与业务边界、交付形式；不把模型给出的假设当成事实。",
-      artifact: "研究问题、范围和目录的占位草案；具体假设与材料仍待人补齐。"
+      tools: "人结合任务、研报和带教讨论确定研究问题与边界；Gemini 协助梳理思路、补充候选目录。",
+      input: "任务原文、已知背景、参考研报与带教讨论。",
+      output: "研究问题、范围边界、章节目录与关键问题清单。",
+      human: "确认研究对象、问题定义、时间与业务边界、交付形式，并筛选模型提出的候选内容。",
+      artifact: "研究问题清单与章节目录草案。"
     },
     {
       title: "查数底稿",
       role: "GPT（批量执行 / 分类整理）",
-      tools: "GPT 可协助批量查数与分类整理。底稿逐项预留来源链接、来源日期、数据口径和单位/期间，来源必须可点击回原文核验；本模拟不会联网检索。",
-      input: "已确认的研究框架、指标清单、可用的公开/授权资料与数据口径要求。",
-      output: "带字段、引用位置和待核验标记的数据底稿；缺项明确留白，不补造数值或来源。",
-      human: "人工确认研究对象、指标定义、统计期间、单位与口径，再决定可比性；此闸门只确认待查范围，不表示事实已核验。",
-      artifact: "数据底稿字段骨架：指标 / 定义 / 单位期间 / 数值 / 来源链接 / 来源日期 / 核验状态。所有事实栏待填。"
+      tools: "GPT 协助批量查数、分类整理与底稿生成；逐项记录来源链接、发布日期、指标口径和单位/期间。",
+      input: "已确认的研究框架、指标清单、公开或获授权资料与口径要求。",
+      output: "按指标、来源与口径组织的数据底稿，并标记待核项目。",
+      human: "复核研究对象、指标定义、统计期间、单位与分母，判断口径是否可比。",
+      artifact: "数据底稿字段：指标、定义、数值、单位/期间、来源、发布日期与核验状态。"
     },
     {
       title: "核查返工",
       role: "Gemini 初查 · GPT 返工 · 按需定向补证",
-      tools: "Gemini 协助初查逻辑或异常；发现疑点时可退回 GPT 补数、分类并同步底稿；确有需要再用 Perplexity 或 IMA 定向补证。新线索要回到底稿并留可点击来源，不假设 Agent 自动挑选工具。",
+      tools: "Gemini 协助初查逻辑与异常；疑点可退回 GPT 补数、分类并同步底稿，必要时用 Perplexity 或 IMA 定向补证。",
       input: "带来源字段的底稿、异常项、口径差异和待证问题。",
-      output: "待核差异清单、补证任务和底稿更新标记；没有可核验来源的项目保持未确认。",
-      human: "判断证据是否来自合适原始来源、口径是否可比、差异能否解释；不把初查或模拟返工叫作核实完成。",
-      artifact: "待核疑点与来源追踪清单；点击返工只演示 GPT 补证回路，不增加真实数据。"
+      output: "异常项、口径差异、补证任务与底稿更新记录。",
+      human: "判断来源是否合适、口径是否可比、差异能否解释，并确认补证结果。",
+      artifact: "异常核查、来源追踪与补证记录。"
     },
     {
       title: "结论与逐页逻辑",
       role: "人 + Gemini（提炼与论证）",
-      tools: "人负责判断和取舍；Gemini 可协助提炼 insights、打磨论证与逐页结构。若证据不支持原问题，应回到第一站调整框架。",
+      tools: "人负责结论和取舍；Gemini 协助提炼 insights、打磨论证与逐页结构。必要时回到第一站调整框架。",
       input: "由人审核后的证据底稿（如有）、异常处理记录（如有）、已确认框架和交付对象。",
-      output: "页间论证顺序、单页文字/图表逻辑、待填结论和关联数据；结论须逐条回链证据。",
-      human: "确认每个判断有证据支撑，区分事实、推论和假设；定稿前锁定文稿与数据，不用模型填空。",
-      artifact: "逐页论证结构草案：结论栏留空、证据链待挂接，逻辑与数据由人确认。"
+      output: "页间论证顺序、单页主结论、文字与图表逻辑，以及对应数据和证据。",
+      human: "检查判断与证据是否对应，区分事实、推论和假设；定稿前锁定文稿与数据。",
+      artifact: "逐页论证蓝图：结论、依据、文稿、图表与数据挂接位。"
     },
     {
       title: "范式与分批排版",
       role: "GPT（范式 / 母版参考）→ Manus（模板排版）",
       tools: "把参考 PPT / 模板交给 GPT，先做两页参考范式图片；人反馈后再让 GPT 整理母版 PPT 参考。随后交 Manus 在既定模板上分批排版。排版严格不改已锁定的逻辑、文稿和数据。",
       input: "人工确认的逐页逻辑、锁定文稿与数据、参考模板、两页范式反馈和母版 PPT 参考。",
-      output: "按模板分批排版的页面草稿和待检查列表；本地模拟不会制作或声称已有 PPT。",
-      human: "确认内容与模板锁定后再排版；逐批比对原始文稿、图表数据与模板规范。闸门只记录人工确认，不代表 PPT 已制作。",
-      artifact: "待锁定的文稿、数据和模板清单；这里只演示闸门状态，不生成实际幻灯片。"
+      output: "GPT 两页范式与母版参考；Manus 按已确认模板分批排版。",
+      human: "确认逻辑、文稿、数据与模板已锁定；逐批检查排版是否符合已确认内容。",
+      artifact: "排版任务单：锁定内容、模板要求与分批检查清单。"
     },
     {
       title: "检查复盘",
       role: "人 + AI（辅助检查）",
-      tools: "人主导终审，AI 可辅助查找数据、文本、逻辑和版式问题；检查结果要定位到页码/底稿行，并返回相应站点修改。",
+      tools: "人主导终审，AI 辅助发现数据、文本、逻辑与版式问题；问题定位到页码或底稿行，再返回对应环节。",
       input: "模板内页面草稿、锁定稿、数据底稿和质量检查清单。",
-      output: "问题清单、回退站点、修改记录与下一轮复核事项；本模拟只生成交接模板。",
+      output: "问题清单、回退站点、修改记录与下一轮复核事项。",
       human: "由人复核数据来源和口径、文稿表述、论证逻辑、版式规范及所有改动；签收前确认问题均有记录。",
-      artifact: "终检清单与回退路径占位稿；没有真实数据核验、文稿审阅或版式检查结果。"
+      artifact: "终检清单、问题回退路径与复盘记录。"
     }
   ];
 
@@ -99,6 +99,8 @@
     const taskError = byId("taskError");
     const humanGate = byId("humanGate");
     const gateConfirm = byId("gateConfirm");
+    const gateConfirmText = byId("gateConfirmText");
+    const gateChecks = byId("gateChecks");
     const finalOutput = byId("finalOutput");
     const markdownOutput = byId("markdownOutput");
     const progressBar = document.querySelector(".progress-track");
@@ -133,6 +135,8 @@
     let clickGuardTimer = 0;
     let suppressClick = false;
     let pointerSession = null;
+    const touchPointers = new Map();
+    let pinchSession = null;
     let rotation = { x: 54, y: -7, z: -7, zoom: 1 };
     let flatMode = reducedMotion.matches;
 
@@ -191,13 +195,13 @@
     }
 
     function selectedStatus(index) {
-      if (index === currentIndex && state === "waiting-gate") return "等待人工确认 · 不代表事实已核验";
+      if (index === currentIndex && state === "waiting-gate") return "等待人工检查清单";
       if (index === currentIndex && state === "waiting-rework") return "等待补证动作 · 点击确认后继续";
       if (index === currentIndex && state === "running") return "当前站点 · 流程演示中";
       if (index === currentIndex && state === "paused") return "当前站点 · 演示已暂停";
-      if (completed.has(index)) return "流程步骤已演示 · 非实际完成";
-      if (state === "complete") return "未执行的返工环节 · 需人工触发";
-      return "查看分工 · 尚未执行";
+      if (completed.has(index)) return "本轮流程演示已完成";
+      if (state === "complete") return "查看阶段职责与交接模板";
+      return "查看阶段职责";
     }
 
     function updateReworkControl() {
@@ -209,12 +213,41 @@
       reworkButton.disabled = !(canStart || canResume || canPauseReturn);
       reworkButton.textContent = reworkPhase === 1 ? "补证已记入，继续核查" : "退回 GPT 补证";
       if (reworkPhase === 1) {
-        reworkStatus.textContent = "返工回路已暂停在核查站；确认模拟补证回填后，流程从本步继续。未新增真实数据或来源。";
+        reworkStatus.textContent = "补证任务卡已生成；确认回填后返回核查站。";
       } else if (state === "running" && currentIndex === 2) {
-        reworkStatus.textContent = "可将疑点模拟退回 GPT 补证，再把状态带回核查；不会检索或填入真实来源。";
+        reworkStatus.textContent = "可演示疑点退回 GPT 补证、回写底稿并返回核查的流程。";
       } else {
-        reworkStatus.textContent = "仅在第 3 站运行或暂停时开放；点击可模拟退回 GPT 补证，再回到核查。";
+        reworkStatus.textContent = "核查站运行或暂停时，可启动补证回路演示。";
       }
+    }
+
+    function updateGateConfirm() {
+      const checks = Array.from(gateChecks.querySelectorAll('input[type="checkbox"]'));
+      const checked = checks.filter((input) => input.checked).length;
+      const total = checks.length;
+      byId("gateChecksLegend").textContent = `逐项自检（${checked} / ${total}）`;
+      gateConfirm.disabled = total === 0 || checked !== total;
+      gateConfirmText.textContent = gateConfirm.disabled
+        ? `完成检查清单后继续 · ${checked} / ${total}`
+        : "核对完成，继续演示";
+    }
+
+    function renderGateChecks(items) {
+      gateChecks.querySelectorAll(".gate-check").forEach((label) => label.remove());
+      items.forEach((text, index) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        const copy = document.createElement("span");
+        label.className = "gate-check";
+        input.type = "checkbox";
+        input.id = `gate-${gateNumber}-check-${index + 1}`;
+        input.name = `gate-${gateNumber}-check`;
+        copy.textContent = text;
+        label.htmlFor = input.id;
+        label.append(input, copy);
+        gateChecks.append(label);
+      });
+      updateGateConfirm();
     }
 
     function updateState(next) {
@@ -341,13 +374,23 @@
       byId("gateOverline").textContent = first ? "HUMAN CHECKPOINT 01" : "HUMAN CHECKPOINT 02";
       byId("gateTitle").textContent = first ? "证据口径确认" : "内容与模板锁定";
       byId("gateBody").textContent = first
-        ? "请由人确认研究范围、指标定义、期间、单位与比较口径是否适当。点击确认只表示同意进入下一步，不代表事实已核验、数据已查实或来源已打开。"
-        : "请由人确认逐页逻辑、文稿和数据已锁定，并确认可按指定模板分批排版。点击确认只记录工作顺序，不代表模板已执行、PPT 已完成或内容已审阅。";
-      gateConfirm.textContent = first ? "确认口径，继续演示 →" : "确认锁定，继续演示 →";
+        ? "请对照实际底稿逐项自检后勾选。这里记录你的人工判断，页面不会核验来源或数值。"
+        : "请对照实际逻辑稿与模板逐项自检。这里记录你的人工判断，页面不会读取或生成 PPT。";
+      renderGateChecks(first
+        ? [
+            "研究对象、地区、时间范围与比较边界已写清。",
+            "关键指标的定义、单位/分母和统计期间已明确。",
+            "关键数据有来源链接与日期字段；缺口或未核项已标记。"
+          ]
+        : [
+            "总论点、逐页主结论与前后页承接关系已确认。",
+            "文稿、图表数据和计算口径已锁定，并能回查到底稿。",
+            "参考范式与模板已确认；排版阶段不改动锁定内容。"
+          ]);
       humanGate.hidden = false;
       updateState("waiting-gate");
       detailStageState.textContent = selectedStatus(selectedIndex);
-      addLog(first ? "第 2 站完成流程展示；暂停等待人工确认研究范围与证据口径（不是事实核验）。" : "第 5 站完成流程展示；暂停等待人工确认内容与模板锁定（不是 PPT 完成）。");
+      addLog(first ? "第 2 站演示完成：暂停，等待人工检查证据口径。" : "第 5 站演示完成：暂停，等待人工确认内容与模板。");
       humanGate.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
     }
 
@@ -356,7 +399,7 @@
       const index = currentIndex;
       completed.add(index);
       updateProgress();
-      addLog(`第 ${index + 1} 站流程展示完成：${stageNames[index]}。该状态不代表真实研究产出。`);
+      addLog(`第 ${index + 1} 站演示完成：${stageNames[index]}。`);
       if (index === 1) {
         openGate(1, token);
         return;
@@ -373,12 +416,12 @@
     }
 
     function gateContinue() {
-      if (state !== "waiting-gate") return;
+      if (state !== "waiting-gate" || gateConfirm.disabled) return;
       const wasFirst = gateNumber === 1;
       const nextIndex = gateStageIndex + 1;
       addLog(wasFirst
-        ? "人工确认已记录：同意按当前待查范围继续；没有标记任何数据为已核验。"
-        : "人工确认已记录：同意按锁定内容与模板继续演示；没有生成实际页面。"
+        ? "人工完成证据口径检查：按已确认范围继续。"
+        : "人工完成内容与模板检查：按已锁定要求继续。"
       );
       humanGate.hidden = true;
       gateNumber = 0;
@@ -408,20 +451,20 @@
         clearTimer();
         reworkPhase = 1;
         updateState("waiting-rework");
-        artifactText.textContent = "返工回路占位：疑点已模拟退回 GPT 补证；未联网、未新增数据或来源。";
-        addLog("人工点击模拟返工：核查疑点退回 GPT 补证，随后同步底稿；未调用模型。点击确认模拟回填以继续。");
+        artifactText.textContent = "补证任务卡：记录疑点、需要补充的材料与底稿回填位置。";
+        addLog("启动补证回路演示：疑点退回 GPT 环节，等待人工确认补证回填。");
         updateSelectedStatus();
       } else if (state === "paused" && currentIndex === 2 && reworkPhase === 0) {
         clearTimer();
         reworkPhase = 1;
         updateState("waiting-rework");
-        artifactText.textContent = "返工回路占位：疑点已模拟退回 GPT 补证；未联网、未新增数据或来源。";
-        addLog("暂停状态下模拟返工：疑点退回 GPT 补证并等待人工点击回填；没有实际补证。");
+        artifactText.textContent = "补证任务卡：记录疑点、需要补充的材料与底稿回填位置。";
+        addLog("启动补证回路演示：疑点退回 GPT 环节，等待人工确认补证回填。");
         updateSelectedStatus();
       } else if (state === "waiting-rework" && reworkPhase === 1) {
         reworkPhase = 2;
-        addLog("人工点击模拟补证回填：回到第 3 站继续核查；本地模板状态变更，不代表证据已补齐。");
-        artifactText.textContent = "补证回路已记录并返回核查站；待真实来源、日期、口径和复核结果补齐。";
+        addLog("人工确认补证任务已回填到底稿，返回第 3 站复核。");
+        artifactText.textContent = "已回到核查站：复核补证来源、日期、口径与结论。";
         updateState("running");
         scheduleStage(820, runToken);
         updateSelectedStatus();
@@ -445,28 +488,27 @@
       const slides = isReport
         ? [
             "01｜封面：研究对象、主题、版本与日期（待填写）",
-            "02｜关键问题与结论：结论占位、证据链接待补，不预填观点",
-            "03｜研究范围与方法：定义、期间、口径与边界待确认",
-            "04｜业务/行业拆解：逐项对应可核验材料，数据待补",
-            "05｜关键指标与图表：图表题、单位、期间、来源字段待补",
-            "06｜风险与待验证假设：区分事实、推论和未证实假设",
-            "07｜结论与跟踪清单：结论待证据支持，行动项待人工确认",
-            "附录｜数据底稿、来源索引、口径说明与问题记录（待填写）"
+            "02｜关键问题与结论：列出核心判断及对应证据",
+            "03｜研究范围与方法：说明定义、期间、口径与边界",
+            "04｜业务/行业拆解：按论点组织关键分析材料",
+            "05｜关键指标与图表：标出单位、期间与来源",
+            "06｜风险与待验证假设：区分事实、推论和假设",
+            "07｜结论与跟踪清单：归纳判断并列出后续观察项",
+            "附录｜数据底稿、来源索引、口径说明与问题记录"
           ]
         : [
-            "01｜任务目标与验收标准（待确认）",
-            "02｜范围、输入材料与约束（待填写）",
-            "03｜依赖、任务拆解与责任分配（待填写）",
-            "04｜执行结果或交付章节（占位，不自动生成）",
-            "05｜风险、异常与证据引用（待补齐）",
-            "06｜验收、未完成项与后续安排（待人工确认）"
+            "01｜任务目标与验收标准",
+            "02｜范围、输入材料与约束",
+            "03｜依赖、任务拆解与责任分配",
+            "04｜执行结果或交付章节",
+            "05｜风险、异常与证据引用",
+            "06｜验收与后续安排"
           ];
       const lines = [
         "# 结构化任务交接单",
         "",
         `- 模式：${kind}`,
-        "- 生成方式：浏览器本地交互模拟；未调用模型、未联网查数、未上传输入。",
-        "- 状态边界：此文件是任务计划/待填写模板，不代表事实核验结果、研究结论或已完成 PPT。",
+        "- 说明：本文件由浏览器内的流程演示整理为可填写模板；此演示未调用 AI 模型、未联网查询、未执行事实核验，实际研究内容与证据需另行补充。",
         "",
         "## 用户原始输入",
         "",
@@ -476,14 +518,14 @@
         "",
         ...plan.map((item, index) => `${index + 1}. **${stageNames[index]}** — ${item}`),
         "",
-        "## 数据底稿字段（待填；此处没有查得的数据或来源）",
+        "## 数据底稿字段（执行时填写）",
         "",
         "| 指标/字段 | 定义 | 数值 | 单位/期间 | 来源链接（待填） | 来源日期（待填） | 口径/核验状态 |",
         "| --- | --- | --- | --- | --- | --- | --- |",
         "| [待填写] | [待定义] | [待查] | [待确认] | [待补可点击原始来源] | [待补] | [待核验] |",
         "| [待填写] | [待定义] | [待查] | [待确认] | [待补可点击原始来源] | [待补] | [待核验] |",
         "",
-        isReport ? "## 逐页规划草案（仅结构，不含事实结论）" : "## 交付结构草案（仅任务结构，不含事实结果）",
+        isReport ? "## 逐页结构草案" : "## 交付结构草案",
         "",
         ...slides.map((slide) => `- ${slide}`),
         "",
@@ -497,11 +539,10 @@
         "- [ ] 排版遵照确认的模板；未擅自改动锁定的逻辑、文稿或数据。",
         "- [ ] 人工复核文本、计算口径、逻辑、版式与未完成事项，并记录问题回退站点。",
         "",
-        "## 当前限制",
+        "## 使用提示",
         "",
-        "- 本地模拟没有实际执行查数、来源点击核验、模型分析、PPT 排版或事实复核。",
-        "- 人工闸门的点击只记录流程确认，不表示事实已核实、内容已审阅或交付已完成。",
-        "- 所有方括号字段均需由任务负责人补齐；禁止将空白模板当作研究成果。",
+        "- 人工闸门记录操作者的自检结果；正式交付前，请依据原始资料完成复核。",
+        "- 方括号字段由任务负责人补齐。",
         ""
       ];
       return lines.join("\n");
@@ -512,8 +553,8 @@
       currentIndex = stageData.length - 1;
       updateProgress();
       updateState("complete");
-      artifactText.textContent = "六站流程演示到达出口。仅生成空白交接结构，未生成事实、来源、结论或 PPT。";
-      addLog("流程演示结束：交接单为待补充模板，不含已核查事实或已完成内容。");
+      artifactText.textContent = "六站演示完成：任务交接模板已整理，可复制或下载。";
+      addLog("流程演示结束：交接模板已生成。");
       markdownOutput.textContent = buildMarkdown();
       finalOutput.hidden = false;
       finalOutput.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
@@ -533,6 +574,8 @@
       clickGuardTimer = 0;
       suppressClick = false;
       pointerSession = null;
+      touchPointers.clear();
+      pinchSession = null;
       cancelDownload();
       remainingMs = 0;
       currentIndex = -1;
@@ -552,7 +595,7 @@
       byId("copyStatus").textContent = "";
       preview.hidden = true;
       taskPreviewText.textContent = "";
-      artifactText.textContent = "等待输入任务。开始后仅生成阶段占位说明，不生成事实或结论。";
+      artifactText.textContent = "等待输入任务。启动后将按阶段整理交接模板。";
       taskError.hidden = true;
       if (clearInput) {
         taskInput.value = "";
@@ -568,7 +611,10 @@
       byId("gateBody").textContent = "";
       byId("gateTitle").textContent = "证据口径确认";
       byId("gateOverline").textContent = "HUMAN CHECKPOINT 01";
-      gateConfirm.textContent = "确认口径，继续演示 →";
+      gateChecks.querySelectorAll(".gate-check").forEach((label) => label.remove());
+      byId("gateChecksLegend").textContent = "逐项自检后勾选";
+      gateConfirm.disabled = true;
+      gateConfirmText.textContent = "完成检查清单后继续 · 0 / 3";
     }
 
     function beginRun() {
@@ -599,7 +645,7 @@
       markdownOutput.textContent = "";
       byId("copyStatus").textContent = "";
       setInputLocked(true);
-      addLog(`开始${mode === "report" ? "研报工作流" : "通用任务结构"}流程模拟；输入仅留在当前页面。`);
+      addLog(`启动${mode === "report" ? "研报工作流" : "通用任务结构"}演示。`);
       activateStage(0, token);
       updateProgress();
     }
@@ -635,6 +681,7 @@
     }));
 
     gateConfirm.addEventListener("click", gateContinue);
+    gateChecks.addEventListener("change", updateGateConfirm);
     pauseButton.addEventListener("click", pauseRun);
     resetButton.addEventListener("click", () => resetRun(true));
     reworkButton.addEventListener("click", beginRework);
@@ -646,6 +693,21 @@
     viewport.addEventListener("pointerdown", (event) => {
       if (event.button !== undefined && event.button !== 0) return;
       if (flatMode) return;
+      if (event.pointerType === "touch") {
+        touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (touchPointers.size >= 2) {
+          const [first, second] = Array.from(touchPointers.values());
+          pinchSession = {
+            startDistance: Math.max(1, Math.hypot(second.x - first.x, second.y - first.y)),
+            startZoom: rotation.zoom,
+            moved: 0
+          };
+          pointerSession = null;
+          frame.classList.add("is-zooming");
+          viewport.classList.add("is-zooming");
+          return;
+        }
+      }
       pointerSession = {
         id: event.pointerId,
         pointerType: event.pointerType,
@@ -659,6 +721,17 @@
     });
 
     document.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" && touchPointers.has(event.pointerId)) {
+        touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinchSession && touchPointers.size >= 2) {
+          const [first, second] = Array.from(touchPointers.values());
+          const distance = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
+          pinchSession.moved = Math.max(pinchSession.moved, Math.abs(distance - pinchSession.startDistance));
+          rotation.zoom = Math.min(1.2, Math.max(.78, pinchSession.startZoom * distance / pinchSession.startDistance));
+          setRotation();
+          return;
+        }
+      }
       if (!pointerSession || event.pointerId !== pointerSession.id || flatMode) return;
       const dx = event.clientX - pointerSession.lastX;
       const dy = event.clientY - pointerSession.lastY;
@@ -688,6 +761,22 @@
     });
 
     function endPointer(event) {
+      if (event && event.pointerType === "touch" && touchPointers.has(event.pointerId)) {
+        touchPointers.delete(event.pointerId);
+        if (pinchSession) {
+          const moved = pinchSession.moved;
+          pinchSession = null;
+          frame.classList.remove("is-zooming");
+          viewport.classList.remove("is-zooming");
+          pointerSession = null;
+          if (moved > 7) {
+            suppressClick = true;
+            if (clickGuardTimer) window.clearTimeout(clickGuardTimer);
+            clickGuardTimer = window.setTimeout(() => { suppressClick = false; clickGuardTimer = 0; }, 160);
+          }
+          return;
+        }
+      }
       if (!pointerSession || (event && event.pointerId !== undefined && event.pointerId !== pointerSession.id)) return;
       const moved = pointerSession.moved;
       pointerSession = null;

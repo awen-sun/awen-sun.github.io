@@ -2,94 +2,7 @@
    Awen's Portfolio — shared behavior + content data
    ============================================================ */
 
-/* ---------- ARTICLES: 示例文章，替换成你自己的即可 ----------
-   字段: id(唯一,英文) / cat 分类(invest|industry|ai|thoughts) /
-   catLabel / date / read / title / excerpt / tags / body(HTML)
-   invest=投资认知(写作页) industry=行业与赛道(写作页)
-   ai=AI实践(AI页) thoughts=思考随笔(写作页)                */
-const ARTICLES = [
-  {
-    id: "aidc-flexibility",
-    cat: "industry", catLabel: "行业与赛道",
-    date: "2026-11-10", read: "12 min",
-    title: "算电协同：数据中心柔性负荷参与电网调节的激励机制",
-    excerpt: "当算力成为新的用电大户，数据中心能否从「被动负荷」变成「灵活调节资源」？用多阶段博弈刻画电网与数据中心的激励相容条件。",
-    tags: ["能源", "算电协同", "博弈论"],
-    body: `
-      <span class="demo-note">示例正文 · 替换成你自己的研报</span>
-      <p>这是文章的正文占位。你可以在这里放研报的<strong>核心结论、图表、数据与方法</strong>，或直接粘贴你的完整文章。</p>
-      <h2>研究问题</h2>
-      <p>随着 AI 算力快速扩张，数据中心成为电网中增长最快的负荷之一。若能把这部分负荷变成可调节资源，既能缓解电网调峰压力，也能为数据中心创造额外收益——但前提是激励机制设计得当。</p>
-      <h2>方法</h2>
-      <p>用一个多阶段博弈刻画电网与多个数据中心的互动：电网先给出价格与补贴信号，数据中心再决定负荷调节量。求解子博弈精炼均衡，讨论激励相容条件。</p>
-      <blockquote>建议结构：研究问题 → 方法 → 数据 → 结论 → 投资含义，让读者在 1 分钟内抓住重点。</blockquote>
-      <h2>投资含义</h2>
-      <p>在此放你对产业链的判断：哪些环节受益、谁有定价权、如何兑现为投资机会。</p>
-    `
-  },
-  {
-    id: "newenergy-framework",
-    cat: "invest", catLabel: "投资认知",
-    date: "2026-09-30", read: "15 min",
-    title: "一级市场看新能源：我的投资框架与跟踪清单",
-    excerpt: "从技术路线、成本曲线、政策催化到竞争格局，梳理一套自己跟踪新能源与硬科技项目的方法论。",
-    tags: ["投资框架", "新能源", "硬科技"],
-    body: `
-      <span class="demo-note">示例正文 · 替换成你自己的研报</span>
-      <p>正文占位。适合放你的投资框架图、关键指标跟踪表，以及某个细分赛道的具体判断。</p>
-      <h2>四个维度</h2>
-      <ul>
-        <li><strong>技术路线</strong>：是否主流、壁垒在哪里、迭代风险</li>
-        <li><strong>成本曲线</strong>：当前位置与下降斜率</li>
-        <li><strong>政策催化</strong>：需求侧与供给侧的政策变量</li>
-        <li><strong>竞争格局</strong>：谁有定价权、格局是否稳定</li>
-      </ul>
-    `
-  },
-  {
-    id: "why-ai-energy",
-    cat: "thoughts", catLabel: "思考随笔",
-    date: "2026-09-05", read: "6 min",
-    title: "为什么我把研究重心放在 AI 与能源的交叉点",
-    excerpt: "算力扩张背后是电力系统的约束。记录一次方向选择背后的思考：从绿色金融到算电协同，问题是如何一步步变具体的。",
-    tags: ["随笔", "方向选择"],
-    body: `
-      <span class="demo-note">示例正文 · 替换成你自己的想法</span>
-      <p>正文占位。这是分享个人思考的栏目，可以写得轻松一些，讲清楚「为什么」比「是什么」更重要。</p>
-      <p>从绿色金融入门，到研究企业漂绿，再到算电协同——我越来越确信：AI 的尽头是能源问题。</p>
-    `
-  },
-  {
-    id: "llm-in-investing",
-    cat: "ai", catLabel: "AI 实践",
-    date: "2026-08-18", read: "11 min",
-    title: "用 LLM 做投研：我能用它做什么，不能做什么",
-    excerpt: "从信息搜集、会议纪要到初筛研报，AI 工具正在重塑投研工作流。但哪些环节仍然必须 human in the loop？",
-    tags: ["LLM", "投研工具", "效率"],
-    body: `
-      <span class="demo-note">示例正文 · 替换成你自己的文章</span>
-      <p>正文占位。可放你的提示词、工作流截图，以及对 AI 能力边界的真实判断。</p>
-      <h2>能做的</h2>
-      <p>信息检索、英文资料初筛、文本结构化、重复性整理——这些我已经用 Agent/Skills 工作流自动化。</p>
-      <h2>不能做的</h2>
-      <p>因果判断、估值假设的取舍、对管理层定性判断——这些仍需人来判断。</p>
-    `
-  },
-  {
-    id: "carbon-attention-greenwashing",
-    cat: "invest", catLabel: "投资认知",
-    date: "2026-07-20", read: "14 min",
-    title: "投资者碳关注与企业环境漂绿：来自互动平台的证据",
-    excerpt: "基于 2015–2023 年沪深 A 股与投资者互动平台文本，检验投资者的碳关注是否抑制了企业的环境漂绿行为。",
-    tags: ["ESG", "实证研究", "文本分析"],
-    body: `
-      <span class="demo-note">示例正文 · 替换成你自己的研究</span>
-      <p>正文占位。这里可以放研究设计、识别策略（双向固定效应、IV、PSM 等）与主要结论。</p>
-      <h2>识别策略</h2>
-      <p>主回归用双向固定效应，辅以工具变量、Heckman 两阶段、PSM 与 IPW 处理内生性与样本选择问题。</p>
-    `
-  }
-];
+const ARTICLES = [];
 
 /* ---------- Cursor field: desktop-only, subtle research-radar effect ---------- */
 function initCursorField(){
@@ -270,7 +183,7 @@ function initWritingPage(){
   function render(filter){
     const items = ARTICLES.filter(a => (filter === "all" ? a.cat !== "ai" : a.cat === filter));
     list.innerHTML = items.length ? items.map(postCardHTML).join("")
-      : '<div class="empty-state">这个分类还没有文章，先看看其他分类吧。</div>';
+      : '<div class="empty-state">文章整理中，持续更新。</div>';
   }
   render("all");
   if (filters){
@@ -292,7 +205,7 @@ function initAIPage(){
   if (!list) return;
   const items = ARTICLES.filter(a => a.cat === "ai");
   list.innerHTML = items.length ? items.map(postCardHTML).join("")
-    : '<div class="empty-state">还没有 AI 实践笔记。</div>';
+    : '<div class="ai-notes-status"><span class="ai-notes-mark" aria-hidden="true">✦</span><p>关于模型能力、AI 产业链与投研应用的笔记持续整理中。</p></div>';
   const c = document.getElementById("aiPostCount");
   if (c) c.textContent = items.length;
 }
@@ -304,7 +217,7 @@ function initPostPage(){
   const id = new URLSearchParams(location.search).get("id");
   const idx = ARTICLES.findIndex(a => a.id === id);
   if (idx < 0){
-    root.innerHTML = `<div class="article-head"><h1>没找到这篇文章</h1><p class="meta">它可能已被移动或链接有误。</p><p style="margin-top:1.5rem"><a class="chip" href="writing.html">← 返回写作列表</a></p></div>`;
+    root.innerHTML = `<div class="article-head"><h1>写作内容持续更新</h1><p>公开作品可在经历页查看，新的写作内容也会持续整理。</p><p style="margin-top:1.5rem"><a class="chip" href="experience.html#selected-work">查看公开作品</a> <a class="chip" href="writing.html">查看写作栏目</a></p></div>`;
     return;
   }
   const a = ARTICLES[idx];

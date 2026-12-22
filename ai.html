@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 实践 — Awen</title>
-<meta name="description" content="Awen 的 AI 实践：把 AI 当作投研的放大器——用在工作流、文本分析与产品化输出上，并持续记录。">
+<meta name="description" content="Awen 的 AI 实践：研究报告工作流、跨模型 Skills 与实际应用作品。">
 <meta name="theme-color" content="#fcfcfe">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,6 @@
 <body data-page="ai">
 <div id="highlight-gradient"></div>
 <div class="shell">
-
   <header class="site-header" id="siteHeader">
     <a href="index.html" class="brand" aria-label="首页">Awen<span class="dot">.</span></a>
     <nav class="nav" aria-label="主导航">
@@ -44,126 +43,101 @@
   <main>
     <div class="page-head reveal">
       <h1>AI 实践</h1>
-      <p>我把 AI 当作<strong>投研的放大器</strong>：信息搜集、文本结构化与产出实现可由 AI 协助，判断和决策留给人。这一页既记录实践，也持续整理对 AI 技术演进、模型能力边界与产业应用的认识。</p>
+      <p>我把 AI 用在研究规划、资料整理、核查和内容制作中；研究方向、证据取舍与最终判断由我负责。这里展示一套可复用的工作方法、跨模型 Skills 与实际应用作品。</p>
     </div>
 
-    <section class="reveal" style="margin-top:1.5rem" aria-labelledby="workflowEntryTitle">
-      <div class="info-card">
-        <div class="row"><h3 id="workflowEntryTitle">研究报告工作流工厂</h3><span class="date">交互演示</span></div>
-        <div class="sub">从任务框架、数据底稿、核查返工，到逐页逻辑与模板排版</div>
-        <p>打开六站工作流，点选查看 Gemini、GPT、Perplexity / IMA、Manus 与人工把关的分工；也可以输入任务，体验本地模拟的加工流程。</p>
-        <p><a class="jlink" href="workflow.html">进入工作流工厂 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-        <p class="demo-note" style="margin:0">本地交互模拟，不调用模型、不联网查数，输入不会上传。</p>
-      </div>
-    </section>
-
-    <section class="reveal" style="margin-top:2.5rem">
-      <div class="sec-head"><h2>怎么用 AI</h2><span class="en">/ Workflow</span></div>
-
-      <div class="docrow">
-        <div class="doclabel">工作流分类</div>
-        <div class="docbody">
-          <p>对照投研的工作链条，我把 AI 落在四类环节上，每类的问题定义和产出标准都不同：</p>
-          <ul class="award-list" style="max-width:46rem">
-            <li><span><strong>信息获取：</strong>行业情报搜集、mapping、多语言资料初筛</span><span class="lvl">交给 AI</span></li>
-            <li><span><strong>结构化处理：</strong>文本分析、纪要整理、数据清洗与报告排版</span><span class="lvl">交给 AI</span></li>
-            <li><span><strong>产出实现：</strong>从数据到网页 / 工具的快速落地（见下方作品）</span><span class="lvl">AI 驱动</span></li>
-            <li><span><strong>判断与决策：</strong>因果推断、估值假设取舍、对人的定性判断</span><span class="lvl">留给人</span></li>
-          </ul>
+    <section class="ai-entry-section reveal" aria-labelledby="workflowEntryTitle">
+      <div class="workflow-entry-card">
+        <div class="workflow-entry-copy">
+          <div class="workflow-entry-meta"><span>PERSONAL RESEARCH WORKFLOW</span><span><strong>06</strong> STAGES</span></div>
+          <h2 id="workflowEntryTitle">研究报告工作流工厂</h2>
+          <p>从人和 Gemini 规划、GPT 查数与底稿、协同核查，到逐页逻辑和模板排版。点开六站查看分工，也可输入任务体验流程演示。</p>
+          <a class="workflow-entry-link" href="workflow.html">
+            <span>进入交互工厂</span>
+            <span class="workflow-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span>
+          </a>
         </div>
-      </div>
-
-      <div class="docrow">
-        <div class="doclabel">AI Tool Set<br><span style="font-size:.82rem;font-weight:500;color:hsl(var(--muted-foreground))">分工矩阵</span></div>
-        <div class="docbody">
-          <p>不是一个工具打天下，而是一套<strong>互相衔接的分工体系</strong>——常驻 Agent 做总调度，专科工具各司其职：</p>
-          <table class="tool-table">
-            <thead><tr><th>工具</th><th>干什么</th></tr></thead>
-            <tbody>
-              <tr><td>常驻 Agent</td><td>总调度：任务拆解 → 执行 → 复核；跨会话记忆，保持工作延续性</td></tr>
-              <tr><td>通用大模型</td><td>深度分析与写作：框架设计、论证打磨、代码生成</td></tr>
-              <tr><td>浏览器 / 搜索 Agent</td><td>网页调研、资料抓取与截图核验，替代人工翻页</td></tr>
-              <tr><td>文档 / 表格引擎</td><td>直接读写 docx / xlsx：研报排版、数据整理、公式校验</td></tr>
-              <tr><td>邮件通道</td><td>收件箱监控、投递邮件起草与附件准备</td></tr>
-            </tbody>
-          </table>
-          <p style="margin-top:.8rem">集合方式：以 Agent 为入口，按任务自动路由到对应工具——我描述目标和验收标准，AI 自己选路径。</p>
-        </div>
-      </div>
-
-      <div class="docrow">
-        <div class="doclabel">Skill<br><span style="font-size:.82rem;font-weight:500;color:hsl(var(--muted-foreground))">技能包</span></div>
-        <div class="docbody">
-          <p>把可复用的能力沉淀成<strong>技能包（Skill）</strong>，像装插件一样挂到 Agent 上——用一个配置文件定义触发条件、工作流程和输出规范，下次一句话就能调用。</p>
-          <div>
-            <span class="keyline">邮件收发</span><span class="keyline">公众号 / 全网检索</span><span class="keyline">记忆与知识库</span>
-            <span class="keyline">每周研究摘要</span><span class="keyline">文档转换</span><span class="keyline">日程与会议</span>
-          </div>
-          <p style="margin-top:.8rem">价值在于<strong>积累</strong>：每沉淀一个 Skill，之后同类任务的边际成本趋近于零。</p>
-        </div>
-      </div>
-
-      <div class="docrow">
-        <div class="doclabel">自动化任务</div>
-        <div class="docbody">
-          <p>定时任务 + 台账 + 历史复核，让流程不需要我盯着也在转：</p>
-          <ul class="award-list" style="max-width:46rem">
-            <li><span><strong>每日资讯收集：</strong>每天 09:00 自动汇总邮箱与公开渠道的岗位 / 行业情报，出一份早报</span></li>
-            <li><span><strong>历史结论复核：</strong>定期梳理过往对话里搜集的资料与结论，交叉验证、避免重复劳动</span></li>
-            <li><span><strong>工作进展台账：</strong>单一状态源记录每个项目的进展与下一步，跨会话可追溯</span></li>
-          </ul>
+        <div class="workflow-entry-visual" aria-hidden="true">
+          <div class="workflow-visual-glow"></div>
+          <div class="workflow-orbit workflow-orbit--outer"></div>
+          <div class="workflow-orbit workflow-orbit--inner"></div>
+          <span class="workflow-visual-node workflow-visual-node--one"><b>01</b><small>规划</small></span>
+          <span class="workflow-visual-node workflow-visual-node--two"><b>02</b><small>查数</small></span>
+          <span class="workflow-visual-node workflow-visual-node--three"><b>03</b><small>核查</small></span>
+          <span class="workflow-visual-node workflow-visual-node--four"><b>04</b><small>判断</small></span>
+          <span class="workflow-visual-node workflow-visual-node--five"><b>05</b><small>排版</small></span>
+          <span class="workflow-visual-node workflow-visual-node--six"><b>06</b><small>复盘</small></span>
+          <div class="workflow-visual-core"><span>HUMAN</span><strong>IN THE LOOP</strong></div>
+          <div class="workflow-visual-caption">QUESTION → EVIDENCE → DECISION</div>
         </div>
       </div>
     </section>
 
-    <section class="reveal">
-      <div class="sec-head"><h2>作品陈列</h2><span class="en">/ Selected Work</span></div>
-      <p class="sec-sub">挑最能体现实力的例子。以下每张卡片都可以放截图、链接或现场说明。</p>
+    <section class="reveal" aria-labelledby="aiRolesTitle">
+      <div class="sec-head"><h2 id="aiRolesTitle">工具分工</h2><span class="en">/ Research Workflow</span></div>
+      <p class="sec-sub">模型承担不同环节的执行与辅助，人负责把方向、证据和结论连起来。</p>
+      <div class="ai-role-grid">
+        <article class="ai-role-card"><span class="ai-role-index">01 / PLAN</span><h3>人 + Gemini</h3><p>围绕任务、研报与带教讨论明确研究问题、边界和目录。</p></article>
+        <article class="ai-role-card"><span class="ai-role-index">02 / RESEARCH</span><h3>GPT</h3><p>批量查数、分类整理，协助形成带来源字段的数据底稿。</p></article>
+        <article class="ai-role-card"><span class="ai-role-index">03 / VERIFY</span><h3>Gemini · GPT · Perplexity / IMA</h3><p>初步核查；按需返工或定向补证，并同步更新底稿。</p></article>
+        <article class="ai-role-card"><span class="ai-role-index">04 / DECIDE</span><h3>人 + Gemini</h3><p>提炼结论、梳理逐页逻辑，确认文字与图表数据。</p></article>
+        <article class="ai-role-card"><span class="ai-role-index">05–06 / DELIVER</span><h3>GPT → Manus · 人工终审</h3><p>GPT 准备两页范式与母版参考；Manus 按锁定内容排版，最后由人复核。</p></article>
+      </div>
+    </section>
+
+    <section class="reveal" aria-labelledby="skillsTitle">
+      <div class="sec-head"><h2 id="skillsTitle">沉淀的 Skills</h2><span class="en">/ Reusable Methods</span></div>
+      <p class="sec-sub">将反复使用的方法写成明确的任务流程与输出标准，在不同 AI 工具中复用。</p>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <div class="skill-card-top"><span class="skill-platform skill-platform--manus">MANUS</span><span class="skill-focus">写作 · 论证</span></div>
+          <h3>PPT 策略写作</h3>
+          <p>围绕结论优化标题、逐页文案与图表说明，压缩重复表达，并检查论证与证据边界。</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-card-top"><span class="skill-platform skill-platform--manus">MANUS</span><span class="skill-focus">架构 · 版式</span></div>
+          <h3>PPT 策略架构</h3>
+          <p>搭建管理层、投资与战略汇报的逐页逻辑；局部改稿时沿用已确认内容与原有模板。</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-card-top"><span class="skill-platform skill-platform--gpt">GPT</span><span class="skill-focus">结构 · 原稿改版</span></div>
+          <h3>战略 PPT 结构与原稿改版</h3>
+          <p>为 ChatGPT / Codex 适配的技能包：梳理战略汇报逐页论证，并按原稿字体与版式进行局部调整。</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-card-top"><span class="skill-platform skill-platform--gemini">GEMINI</span><span class="skill-focus">硬科技 · 知识图谱</span></div>
+          <h3>跨领域硬科技投研知识库</h3>
+          <p>围绕新能源、AIDC、AI 算力与半导体，连接技术路线、产业链、公司比较和一级市场投资判断。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal" aria-labelledby="worksTitle">
+      <div class="sec-head"><h2 id="worksTitle">AI 实践作品</h2><span class="en">/ Selected Work</span></div>
       <div class="card-grid">
-
-        <div class="info-card">
-          <div class="row"><h3>求职情报 & 投递管理系统</h3><span class="date">2026.09 起 · 持续运行</span></div>
-          <div class="sub">常驻 Agent + Skill + 定时任务的组合工作台</div>
+        <article class="info-card">
+          <div class="row"><h3>求职情报与投递管理工作台</h3><span class="date">持续运行</span></div>
+          <div class="sub">岗位信息整理 · 申请跟进 · 人工确认</div>
           <ul>
-            <li>每天 09:00 自动汇总邮箱与公开渠道的岗位情报出早报；跨会话记忆复核历史调研结论，避免重复搜索。</li>
-            <li>投递邮件由 AI 按岗位定制到「一键可发」，但<strong>发送决策始终在人</strong>；台账记录每个投递节点与跟进状态。</li>
-            <li>这是一个把「资讯收集 → 复核 → 决策 → 追踪」全链条 AI 化的真人肉身实验。</li>
+            <li>定时汇总岗位与行业情报，维护调研进度和下一步行动。</li>
+            <li>按岗位整理申请材料；邮件发送与投递决策由我确认，台账记录跟进状态。</li>
           </ul>
-        </div>
-
-        <div class="info-card">
-          <div class="row"><h3>Awen's Portfolio · 本站</h3><span class="date">2026.11</span></div>
-          <div class="sub">AI Agent 驱动的多页站点：从设计到部署</div>
+        </article>
+        <article class="info-card">
+          <div class="row"><h3>Awen's Portfolio · 本站</h3><span class="date">2026.11 起</span></div>
+          <div class="sub">AI Agent 辅助构建的多页作品集</div>
           <ul>
-            <li>用 AI Agent 完成全流程：逆向解析参考站点的设计系统（配色 / 排版 / 组件）、规划多页信息架构、生成全站代码并部署上线。</li>
-            <li>人的部分：定内容策略与故事线，把关每一处细节——这就是我理解的"AI 放大器"用法。</li>
+            <li>从参考风格、内容架构到页面实现，使用 AI Agent 辅助完成网站构建与迭代。</li>
+            <li>由我确定求职定位、真实内容边界、作品取舍与最终验收。</li>
           </ul>
-          <p style="margin:.8rem 0 0"><a class="jlink" href="index.html">你现在看到的就是它 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-        </div>
-
-        <div class="info-card">
-          <div class="row"><h3>Vibe Coding 工作台</h3><span class="date">规划中</span></div>
-          <div class="sub">面向投研场景的轻量工具</div>
-          <ul>
-            <li>候选方向：行业情报聚合面板 / 财报数据自动核验 / 研报图表生成器——用自然语言驱动，把重复劳动压到分钟级。</li>
-            <li>待补充：需求定义、截图或在线 demo。</li>
-          </ul>
-          <p style="margin:.8rem 0 0"><span class="demo-note">占位作品 · 做出来后替换本卡片</span></p>
-        </div>
-
+          <p style="margin:.8rem 0 0"><a class="jlink" href="index.html">浏览作品集首页 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </article>
       </div>
-      <p style="margin-top:1.2rem;font-size:.85rem;color:hsl(var(--muted-foreground))">新作品直接复制一张 <code>info-card</code> 卡片改内容即可；AI 实践的文章笔记会同步显示在下方列表。</p>
     </section>
 
     <section id="ai-notes" class="reveal">
-      <div class="sec-head"><h2>AI 笔记 <span style="font-size:1rem;font-weight:500;color:hsl(var(--muted-foreground))">(<span id="aiPostCount">—</span>)</span></h2><span class="en">/ Notes</span></div>
-      <div class="post-list" id="aiPostList"><a class="post-card" href="post.html?id=llm-in-investing">
-    <div class="meta"><span class="cat">AI 实践</span><span>·</span><span>2026-08-18</span><span>·</span><span>11 min</span></div>
-    <h3>用 LLM 做投研：我能用它做什么，不能做什么</h3>
-    <p class="excerpt">从信息搜集、会议纪要到初筛研报，AI 工具正在重塑投研工作流。但哪些环节仍然必须 human in the loop？</p>
-    <div class="post-tags"><span>LLM</span><span>投研工具</span><span>效率</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a></div><!-- /aiPostList -->
+      <div class="sec-head"><h2>AI 笔记</h2><span class="en">/ Notes</span></div>
+      <div class="post-list" id="aiPostList"><div class="ai-notes-status"><span class="ai-notes-mark" aria-hidden="true">✦</span><p>关于模型能力、AI 产业链与投研应用的笔记持续整理中。</p></div></div><!-- /aiPostList -->
     </section>
 
     <footer class="site-footer">

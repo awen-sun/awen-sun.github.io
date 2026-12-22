@@ -47,7 +47,6 @@
       <div class="workflow-eyebrow"><span class="eyebrow-dot"></span>PERSONAL RESEARCH METHOD · MIDEA INTERNSHIP</div>
       <h1>把研究任务，送上生产线。</h1>
       <p>美的实习中的个人研究方法：从问题框架、证据底稿，到逐页逻辑与模板排版。工具负责加速，人负责定方向、把关与判断。</p>
-      <div class="scope-note"><span class="scope-mark" aria-hidden="true">i</span><span>个人方法的交互演示，不代表美的官方系统、官方流程或任何内部客户信息。</span></div>
     </div>
 
     <section class="factory-section" aria-labelledby="factoryTitle">
@@ -55,13 +54,13 @@
         <div>
           <div class="section-kicker">01 / THE RESEARCH LINE</div>
           <h2 id="factoryTitle">六站研究工厂</h2>
-          <p>点选站点查看分工；拖动空白处旋转，滚轮不影响页面滚动。执行状态由下方任务模拟器独立控制。</p>
+          <p>点选站点查看分工；拖动旋转，双指捏合或使用缩放按钮调整视角。下方任务单可演示六站流转。</p>
         </div>
         <div class="line-status" aria-live="polite"><span class="status-lamp"></span><span id="lineStatus">工位待命</span></div>
       </div>
 
       <div class="factory-toolbar" aria-label="工厂视图控制">
-        <div class="view-hint"><span class="hint-desktop">拖动旋转 · 方向键调整 · + / − 缩放</span><span class="hint-touch">单指横向拖动旋转 · 纵向滑动页面</span></div>
+        <div class="view-hint"><span class="hint-desktop">拖动旋转 · 方向键调整 · 双指捏合 / + / − 缩放</span><span class="hint-touch">单指横向拖动旋转 · 双指捏合缩放 · 纵向滑动页面</span></div>
         <div class="view-controls">
           <button type="button" class="small-control" id="zoomOut" aria-label="缩小工厂视图" title="缩小">−</button>
           <button type="button" class="small-control" id="zoomIn" aria-label="放大工厂视图" title="放大">+</button>
@@ -128,7 +127,7 @@
       </div>
 
       <div class="station-detail" id="stationDetail" aria-live="polite" aria-atomic="true">
-        <div class="detail-identity"><span class="detail-index" id="detailIndex">01 / 06</span><span class="detail-stage-state" id="detailStageState">查看分工 · 尚未执行</span></div>
+        <div class="detail-identity"><span class="detail-index" id="detailIndex">01 / 06</span><span class="detail-stage-state" id="detailStageState">查看阶段职责</span></div>
         <div class="detail-main">
           <div class="detail-heading"><h3 id="detailTitle">定思路框架</h3><span class="role-chip" id="detailRole">人 + Gemini（规划）</span></div>
           <div class="detail-grid">
@@ -143,7 +142,6 @@
           </div>
         </div>
       </div>
-      <div class="tool-disclaimer"><span aria-hidden="true">↗</span> 工具名只表示个人分工角色；Gemini 用于规划与初查，GPT 用于批量执行/整理与按需返工，Perplexity 或 IMA 仅在需要时定向补证。此页不会调用这些工具，也不声称 Agent 自动选择工具。</div>
     </section>
 
     <section class="task-section" aria-labelledby="taskTitle">
@@ -151,12 +149,12 @@
         <div>
           <div class="section-kicker">02 / LOCAL TASK SIMULATOR</div>
           <h2 id="taskTitle">投一张任务单</h2>
-          <p>输入任务后，观察六站依次亮起。人工闸门会暂停等待确认；结束后只生成可复制、可下载的结构化交接模板。</p>
+          <p>输入任务后观察六站流转，在两个人工关卡完成核对，再导出结构化交接模板。</p>
         </div>
-        <div class="sim-stamp"><span class="stamp-icon">LOCAL</span><span>本地交互模拟<br>无模型 · 无联网</span></div>
+        <div class="sim-stamp"><span class="stamp-icon">01—06</span><span>六阶段<br>任务演示</span></div>
       </div>
 
-      <div class="simulation-notice" role="note"><span class="notice-led" aria-hidden="true"></span><p><strong>本地交互模拟</strong>｜不调用模型、不联网查数、输入不上传，输出为任务模板。工具名称仅展示分工角色，不代表实际调用。</p></div>
+      <div class="simulation-notice" role="note"><span class="notice-led" aria-hidden="true"></span><p><strong>演示边界</strong>｜当前不会调用 Gemini、GPT、Perplexity 或 IMA，也不联网查数；输入只留在当前浏览器页面，输出为可填写的工作模板。</p></div>
 
       <div class="task-layout">
         <form class="task-form" id="taskForm" novalidate>
@@ -169,7 +167,7 @@
           </fieldset>
           <label class="task-label" for="taskInput"><span>任务内容</span><span class="char-count"><span id="charCount">0</span> / 1000</span></label>
           <textarea id="taskInput" name="task" maxlength="1000" rows="5" placeholder="例如：围绕美的集团，梳理家电业务的核心增长驱动与风险，并形成一份可讨论的研报提纲。" aria-describedby="taskHelp taskError"></textarea>
-          <div class="task-help-row"><p id="taskHelp">任务内容只保留在当前页面内存；刷新或复位即清除。</p><div class="examples" aria-label="填写示例"><button type="button" class="text-button" data-example="report">填入研报示例</button><button type="button" class="text-button" data-example="generic">填入通用示例</button></div></div>
+          <div class="task-help-row"><p id="taskHelp">写下一项研究或协作任务，也可直接载入示例。</p><div class="examples" aria-label="填写示例"><button type="button" class="text-button" data-example="report">填入研报示例</button><button type="button" class="text-button" data-example="generic">填入通用示例</button></div></div>
           <p id="taskError" class="form-error" role="alert" hidden>先写下一条任务，再启动工厂。</p>
           <div class="task-actions">
             <button type="submit" class="primary-button" id="startButton">开始演示 <span aria-hidden="true">↗</span></button>
@@ -182,20 +180,20 @@
         <div class="run-console" aria-label="工厂运行状态">
           <div class="console-head"><div><span class="console-kicker">RUN CONSOLE</span><h3>流程监看</h3></div><span class="console-state" id="workflowStateLabel" aria-live="polite">等待任务</span></div>
           <div class="progress-meta"><span>流程演示进度</span><span id="progressLabel">0 / 6 站</span></div>
-          <div class="progress-track" role="progressbar" aria-label="流程演示进度；并非任务完成率" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span class="progress-fill" id="progressFill"></span></div>
-          <div class="active-artifact" id="activeArtifact" aria-live="polite"><span class="artifact-icon" aria-hidden="true">▧</span><div><span class="artifact-label">当前在制品</span><p id="artifactText">等待输入任务。开始后仅生成阶段占位说明，不生成事实或结论。</p></div></div>
+          <div class="progress-track" role="progressbar" aria-label="六阶段流程演示进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span class="progress-fill" id="progressFill"></span></div>
+          <div class="active-artifact" id="activeArtifact" aria-live="polite"><span class="artifact-icon" aria-hidden="true">▧</span><div><span class="artifact-label">当前在制品</span><p id="artifactText">等待输入任务。启动后将按阶段整理交接模板。</p></div></div>
           <div class="run-log-wrap"><div class="log-heading"><span>活动日志</span><span id="logCount">0 条</span></div><p class="log-empty" id="logEmpty">尚无运行记录。</p><ol class="run-log" id="runLog" aria-live="polite" aria-relevant="additions"></ol></div>
         </div>
       </div>
 
       <div class="human-gate" id="humanGate" hidden aria-live="assertive" aria-atomic="true">
         <div class="gate-symbol" aria-hidden="true">H</div>
-        <div class="gate-copy"><span class="gate-overline" id="gateOverline">HUMAN CHECKPOINT 01</span><h3 id="gateTitle">证据口径确认</h3><p id="gateBody"></p></div>
-        <button type="button" class="primary-button gate-confirm" id="gateConfirm">确认口径，继续演示 <span aria-hidden="true">→</span></button>
+        <div class="gate-copy"><span class="gate-overline" id="gateOverline">HUMAN CHECKPOINT 01</span><h3 id="gateTitle">证据口径确认</h3><p id="gateBody"></p><fieldset class="gate-checklist" id="gateChecks"><legend id="gateChecksLegend">逐项自检后勾选</legend></fieldset></div>
+        <button type="button" class="primary-button gate-confirm" id="gateConfirm" disabled><span id="gateConfirmText">完成检查清单后继续 · 0 / 3</span><span aria-hidden="true">→</span></button>
       </div>
 
       <div class="final-output" id="finalOutput" hidden>
-        <div class="output-head"><div><span class="console-kicker">HANDOFF TEMPLATE</span><h3>结构化任务交接单</h3><p>以下是待填写的计划与检查表，不是已完成研报、已核查结论或已制作的 PPT。</p></div><div class="output-actions"><button type="button" class="secondary-button" id="copyOutput">复制 Markdown</button><button type="button" class="primary-button" id="downloadOutput">下载 .md <span aria-hidden="true">↓</span></button></div></div>
+        <div class="output-head"><div><span class="console-kicker">HANDOFF TEMPLATE</span><h3>结构化任务交接单</h3><p>包含阶段计划、底稿字段与人工检查清单，可继续补充为正式工作文件。</p></div><div class="output-actions"><button type="button" class="secondary-button" id="copyOutput">复制 Markdown</button><button type="button" class="primary-button" id="downloadOutput">下载 .md <span aria-hidden="true">↓</span></button></div></div>
         <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
         <pre class="markdown-preview"><code id="markdownOutput"></code></pre>
       </div>
@@ -215,7 +213,7 @@
 
     <footer class="site-footer workflow-footer">
       <span>© <span id="year"></span> Awen · 用好奇心驱动，用证据说话。</span>
-      <span>个人方法演示 · 本地模拟，不代表机构官方系统</span>
+      <span>美的实习 · 个人研究方法</span>
     </footer>
   </main>
 </div>

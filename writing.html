@@ -44,42 +44,15 @@
     <div class="page-head reveal">
       <h1>写作</h1>
       <p>写作页聚焦两条文字内容线：<strong>已覆盖赛道知识</strong>与<strong>投资框架</strong>，并保留思考随笔；AI 认识、技术相关知识与实践笔记见「AI 实践」页。</p>
-      <p style="margin-top:.6rem"><span class="demo-note" style="display:inline-block;font-size:.72rem;color:hsl(var(--primary));background:hsl(var(--primary-soft));border-radius:.4rem;padding:.15rem .55rem">详情页标注“示例正文”的条目为结构样例，不代表已公开发表。</span></p>
     </div>
 
     <section class="reveal" style="margin-top:2.5rem">
-      <div class="sec-head"><h2>全部文章 <span style="font-size:1rem;font-weight:500;color:hsl(var(--muted-foreground))">(<span id="postCount">—</span>)</span></h2><span class="en">/ Posts</span></div>
-      <div class="filters" id="filters" role="group" aria-label="按分类筛选文章">
-        <button class="filter" data-filter="all" aria-pressed="true">全部</button>
-        <button class="filter" data-filter="invest" aria-pressed="false">投资认知</button>
-        <button class="filter" data-filter="industry" aria-pressed="false">行业与赛道</button>
-        <button class="filter" data-filter="thoughts" aria-pressed="false">思考随笔</button>
+      <div class="sec-head"><h2>文章</h2><span class="en">/ Posts</span></div>
+      <div class="post-list" id="postList"><div class="empty-state">文章整理中，持续更新。</div></div><!-- /postList -->
+      <div class="selected-work-links" aria-label="公开作品入口" style="margin-top:1.5rem">
+        <a class="jlink" href="experience.html#selected-work">查看立讯精密 CFA 团队研究 <span aria-hidden="true">↗</span></a>
+        <a class="jlink" href="experience.html#taiwan-aidc-work">查看台湾 AIDC 散热 8 页公开节选 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="post-list" id="postList"><a class="post-card" href="post.html?id=aidc-flexibility">
-    <div class="meta"><span class="cat">行业与赛道</span><span>·</span><span>2026-11-10</span><span>·</span><span>12 min</span></div>
-    <h3>算电协同：数据中心柔性负荷参与电网调节的激励机制</h3>
-    <p class="excerpt">当算力成为新的用电大户，数据中心能否从「被动负荷」变成「灵活调节资源」？用多阶段博弈刻画电网与数据中心的激励相容条件。</p>
-    <div class="post-tags"><span>能源</span><span>算电协同</span><span>博弈论</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a><a class="post-card" href="post.html?id=newenergy-framework">
-    <div class="meta"><span class="cat">投资认知</span><span>·</span><span>2026-09-30</span><span>·</span><span>15 min</span></div>
-    <h3>一级市场看新能源：我的投资框架与跟踪清单</h3>
-    <p class="excerpt">从技术路线、成本曲线、政策催化到竞争格局，梳理一套自己跟踪新能源与硬科技项目的方法论。</p>
-    <div class="post-tags"><span>投资框架</span><span>新能源</span><span>硬科技</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a><a class="post-card" href="post.html?id=why-ai-energy">
-    <div class="meta"><span class="cat">思考随笔</span><span>·</span><span>2026-09-05</span><span>·</span><span>6 min</span></div>
-    <h3>为什么我把研究重心放在 AI 与能源的交叉点</h3>
-    <p class="excerpt">算力扩张背后是电力系统的约束。记录一次方向选择背后的思考：从绿色金融到算电协同，问题是如何一步步变具体的。</p>
-    <div class="post-tags"><span>随笔</span><span>方向选择</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a><a class="post-card" href="post.html?id=carbon-attention-greenwashing">
-    <div class="meta"><span class="cat">投资认知</span><span>·</span><span>2026-07-20</span><span>·</span><span>14 min</span></div>
-    <h3>投资者碳关注与企业环境漂绿：来自互动平台的证据</h3>
-    <p class="excerpt">基于 2015–2023 年沪深 A 股与投资者互动平台文本，检验投资者的碳关注是否抑制了企业的环境漂绿行为。</p>
-    <div class="post-tags"><span>ESG</span><span>实证研究</span><span>文本分析</span></div>
-    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-  </a></div><!-- /postList -->
     </section>
 
     <footer class="site-footer">
