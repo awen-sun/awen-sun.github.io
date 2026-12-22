@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     root.classList.toggle("dark", t === "dark");
     if (themeIcon) themeIcon.innerHTML = t === "dark" ? SUN : MOON;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0b0b10" : "#fcfcfe");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0d1118" : "#f5f8fb");
   }
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (_) { /* storage may be disabled */ }
@@ -124,47 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initWritingPage();
   initAIPage();
   initPostPage();
-  initResearchAtlas();
 });
-
-/* ---------- Interactive research atlas ---------- */
-function initResearchAtlas(){
-  const atlas = document.getElementById("research-track");
-  if (!atlas) return;
-  const buttons = atlas.querySelectorAll(".atlas-node");
-  const title = document.getElementById("atlasDetailTitle");
-  const status = document.getElementById("atlasDetailStatus");
-  const summary = document.getElementById("atlasDetailSummary");
-  const link = document.getElementById("atlasDetailLink");
-  if (!title || !status || !summary || !link) return;
-
-  buttons.forEach(button => button.addEventListener("click", () => {
-    buttons.forEach(node => {
-      const selected = node === button;
-      node.classList.toggle("is-selected", selected);
-      node.setAttribute("aria-pressed", String(selected));
-    });
-    title.textContent = button.dataset.topic || "";
-    status.textContent = button.dataset.status || "";
-    summary.textContent = button.dataset.summary || "";
-    const detail = document.getElementById("atlasDetail");
-    if (detail){
-      detail.classList.remove("is-updated");
-      requestAnimationFrame(() => detail.classList.add("is-updated"));
-    }
-    if (button.dataset.link){
-      link.href = button.dataset.link;
-      link.replaceChildren(document.createTextNode(button.dataset.linkLabel || "查看相关经历"));
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = " ↗";
-      link.append(arrow);
-      link.hidden = false;
-    } else {
-      link.hidden = true;
-    }
-  }));
-}
 
 /* ---------- Writing list page ---------- */
 function postCardHTML(a){
