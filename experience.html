@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#fcfcfe">
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script defer src="assets/main.js"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261222-resume">
+<script defer src="assets/main.js?v=20261222-resume"></script>
 </head>
 <body data-page="experience">
 <div id="highlight-gradient"></div>
@@ -49,41 +49,43 @@
 
     <section class="reveal" style="margin-top:2.5rem">
       <div class="sec-head"><h2>投研实习</h2><span class="en">/ Internships</span></div>
-      <div class="card-grid">
+      <div class="card-grid internship-grid">
 
-        <div class="info-card">
-          <div class="row"><h3>美的集团总部</h3><span class="date">2026.10–2027.01</span></div>
-          <div class="sub">战略投资实习生（海外方向为主）</div>
+        <div class="info-card" id="midea-internship">
+          <div class="row"><h3>美的集团总部</h3><span class="date">2026.09–2026.12</span></div>
+          <div class="sub">战略投资实习生（海外）</div>
           <ul>
-            <li>独立负责台湾等 3 个海外市场的 AIDC 热管理 & 储能专题，围绕市场空间、产业链与客户、竞争格局评估供应链切入路径，产出 3 篇专题报告并汇报至事业部通过。</li>
-            <li>参与海外产业投融资 / 并购支持、客户洽谈与合作机会挖掘。</li>
+            <li><strong>产业链研究：</strong>覆盖芯片 / 服务器—供配电 / 热管理—北美 CSP，拆解 NVIDIA 与 CSP 算力供应链、主要玩家和技术演进，测算关键环节价值量与市场空间，识别投资及合作机会。</li>
+            <li><strong>AIDC 专题与尽调：</strong>构建六维企业筛选框架；独立完成台湾 AIDC 液冷专题报告，通过事业部评审；撰写商业尽调（CDD）纲要，推动头部台企对接。</li>
+            <li><strong>新赛道评估：</strong>构建“市场吸引力 × 综合竞争力”加权模型，评估具身智能、机器人及工业 / 商用电机方向；独立完成电机增长新赛道报告，支持产业投资与并购前期扫描。</li>
           </ul>
         </div>
 
-        <div class="info-card">
+        <div class="info-card" id="zhuhai-investment">
           <div class="row"><h3>珠海科技产业集团 · 珠海科创投</h3><span class="date">2026.04–2026.08</span></div>
           <div class="sub">VC/PE · 硬科技投资实习生</div>
           <ul>
-            <li>参与全钒液流电池（新型储能）与水冷小堆（核裂变）项目，研究技术路线与竞争格局，搭建财务预测模型，用 PE/PS 测算 IRR 与回报倍数，产出 2 份立项报告。</li>
-            <li>筛选 eVTOL、商业航天、多模态 AIGC 等项目 BP 做尽调；参与新能源被投企业投后管理。</li>
+            <li><strong>项目投资：</strong>深度参与全钒液流电池立项，研究技术路线、行业格局与竞争壁垒；搭建财务预测和多轮融资稀释模型，运用 PE / PS 测算 IRR、回报倍数与敏感性，撰写投决材料。</li>
+            <li><strong>技术与赛道研究：</strong>参与水冷小堆立项，梳理公司概况、对比友商技术路线；两项项目共形成 2 份立项报告。筛选半导体、eVTOL、商业航天等硬科技 BP，开展尽调访谈。</li>
+            <li><strong>投后管理：</strong>完成定期投管报告，跟踪 10+ 家被投企业业绩与扶持指标，梳理风险并支持投后督导。</li>
           </ul>
         </div>
 
-        <div class="info-card">
+        <div class="info-card" id="shenwan-research">
           <div class="row"><h3>申万宏源证券</h3><span class="date">2025.11–2026.03</span></div>
           <div class="sub">新能源电新组 · 行业研究实习生</div>
           <ul>
-            <li>深度覆盖 AI 基础设施（服务器电源）、光伏、储能，独立完成 3 篇公司深度研报（麦格米特、隆基绿能、禾迈股份）。</li>
-            <li>聚焦太空光伏（无银化 / HJT / 钙钛矿）产出 1 篇专题研报，形成从技术原理到商业价值的结构化判断。</li>
+            <li><strong>公司深研：</strong>覆盖 AIDC 电源与供配电、光伏和储能，独立完成麦格米特、隆基绿能、禾迈股份 3 篇公司深度；围绕电力电子复用、BC 差异化与微逆光储一体化研究第二增长曲线，完成可比估值与盈利预测。</li>
+            <li><strong>太空光伏：</strong>聚焦太阳翼无银化、HJT、钙钛矿路线，结合 AI 算力需求、技术迭代、产业化进度与潜在市场空间，产出 1 篇专题研报。</li>
           </ul>
         </div>
 
-        <div class="info-card">
+        <div class="info-card" id="dongwu-research">
           <div class="row"><h3>东吴证券</h3><span class="date">2025.07–2025.10</span></div>
           <div class="sub">环保公用组 · 行业研究实习生（新财富 2nd）</div>
           <ul>
-            <li>覆盖水务、固废、氢能等领域，跟踪行业政策与公司动态，持续产出行业周报。</li>
-            <li>产出 1 篇公司深度报告及路演 PPT，整理 10+ 篇业绩会 / 路演纪要。</li>
+            <li><strong>公司与行业研究：</strong>覆盖水务、固废、氢能等领域，提取行业与财务数据，完成 1 篇公司深度报告、1 份路演 PPT 和 10+ 篇行业周报。</li>
+            <li><strong>会议跟踪：</strong>参与业绩会与路演，整理 10+ 篇会议纪要，提炼公司经营变化、核心观点与风险。</li>
           </ul>
         </div>
 
@@ -96,7 +98,7 @@
       <div class="docrow">
         <div class="doclabel">清华大学<br><span style="font-size:.82rem;font-weight:500;color:hsl(var(--muted-foreground))">能源环境经济研究所</span></div>
         <div class="docbody">
-          <h3 style="margin:0 0 .5rem;font-size:1.15rem">澳门"双碳"路径与建筑节能研究 · 政策研究实习生</h3>
+          <h3 style="margin:0 0 .5rem;font-size:1.15rem">澳门“双碳”路径与建筑、电力节能研究 · 课题组成员（1年）</h3>
           <p><strong>做了什么：</strong>梳理绿色建筑政策与境内外实践，整合分行业能耗数据与排放因子，完成建筑碳排放核算与结构分析；构建分级能效基准与减排情景，评估政策效益和碳减排潜力。</p>
           <div><span class="keyline">碳排放核算</span><span class="keyline">情景分析</span><span class="keyline">政策评估</span></div>
         </div>
@@ -170,14 +172,14 @@
           <div class="row"><h3>CFA Institute Research Challenge（全英文）</h3><span class="date">2025.09–2026.01</span></div>
           <div class="sub">华南决赛现场季军 · 路演最佳个人（Top 1）· 华南最佳报告奖</div>
           <ul>
-            <li>整合 MSCI、企业披露与苹果供应链标准构建 ESG Scorecard，量化环境与供应链风险。</li>
-            <li>搭建 DCF + EV/EBITDA 估值模型，用敏感性与蒙特卡洛模拟检验稳健性。</li>
+            <li>统筹整体报告撰写、独立负责路演；整合 MSCI、企业披露与苹果供应链标准构建 ESG Scorecard。</li>
+            <li>搭建 DCF + EV/EBITDA 估值模型，以 PE / PS 交叉检验，并通过敏感性与蒙特卡洛模拟检验稳健性。</li>
           </ul>
         </div>
 
         <div class="info-card">
           <div class="row"><h3>"外研社·国才杯"全国大学生英语辩论赛</h3><span class="date">2026</span></div>
-          <div class="sub">全国银奖（Top 46）· 华南赛区一等奖（Top 8 / 500）· 英语及语言类赛事至少 7 项国家级、省级奖项</div>
+          <div class="sub">全国银奖（前 1%）· 华南赛区一等奖（Top 8 / 500）· 英语及语言类赛事至少 7 项国家级、省级奖项</div>
           <ul>
             <li>英国议会制（BP）赛制，全英文即席辩论与质询。</li>
             <li>另有外研社公开赛季军 / 一等奖、复旦公开赛季军等多项英辩奖项（见下方）。</li>

@@ -112,11 +112,11 @@ document.addEventListener("DOMContentLoaded", () => {
   window.copyEmail = function(e){
     e.preventDefault();
     const el = e.currentTarget, old = el.innerHTML;
-    navigator.clipboard.writeText("awensun0911@gmail.com").then(() => {
+    navigator.clipboard.writeText("3221169006@qq.com").then(() => {
       el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>已复制';
       setTimeout(() => el.innerHTML = old, 1600);
     }).catch(() => {
-      el.textContent = "邮箱：awensun0911@gmail.com";
+      el.textContent = "邮箱：3221169006@qq.com";
       setTimeout(() => el.innerHTML = old, 3500);
     });
   };
