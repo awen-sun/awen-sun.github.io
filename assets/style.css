@@ -307,6 +307,22 @@ a.stat:hover{transform:translateY(-3px);border-color:hsl(var(--primary) / .55);b
 .award-list li:last-child{border-bottom:none;}
 .award-list .lvl{color:hsl(var(--primary));font-weight:600;font-size:.78rem;white-space:nowrap;padding-top:.1rem;}
 
+/* Native disclosure keeps supporting evidence optional, not the achievements. */
+.award-proof{margin-top:1.7rem;border:1px solid hsl(var(--border));border-radius:.9rem;background:hsl(var(--card) / .55);}
+.award-proof > summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:3.5rem;padding:.9rem 1.1rem;list-style:none;cursor:pointer;font-size:.9rem;font-weight:650;}
+.award-proof > summary::-webkit-details-marker{display:none;}
+.award-proof > summary small{margin-left:.4rem;color:hsl(var(--muted-foreground));font-size:.72rem;font-weight:500;white-space:nowrap;}
+.award-proof > summary:hover{color:hsl(var(--primary));}
+.award-proof-toggle{display:inline-flex;flex:none;align-items:center;gap:.35rem;color:hsl(var(--primary));font-size:.75rem;font-weight:600;}
+.award-proof-toggle svg{width:1rem;height:1rem;transition:transform .2s ease;}
+.award-proof .when-open{display:none;}
+.award-proof[open] .when-closed{display:none;}
+.award-proof[open] .when-open{display:inline;}
+.award-proof[open] .award-proof-toggle svg{transform:rotate(180deg);}
+.award-proof-note{margin:0 1.1rem;color:hsl(var(--muted-foreground));font-size:.78rem;}
+.award-proof .award-gallery{margin:1rem 1.1rem 1.1rem;}
+.cursor-field-ready .award-proof > summary{cursor:none;}
+
 /* --- AI tool matrix --- */
 .tool-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6rem 0 0;}
 .tool-table th{
@@ -367,6 +383,18 @@ html.dark .filter[aria-pressed="true"]{color:hsl(240 10% 10%);}
 .prose .demo-note{display:inline-block;font-size:.74rem;color:hsl(var(--primary));background:hsl(var(--primary-soft));border-radius:.4rem;padding:.15rem .55rem;margin-bottom:.6rem;}
 .article-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid hsl(var(--border));font-size:.9rem;}
 .article-nav a{color:hsl(var(--primary));font-weight:600;}
+
+/* A quiet end-of-reading invitation; never a popup or an interruption. */
+.reading-close{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:1.5rem 1.6rem;border:1px solid hsl(var(--primary) / .2);border-radius:1rem;background:linear-gradient(120deg,hsl(var(--primary-soft) / .7),hsl(var(--card) / .55));}
+.reading-close > div:first-child{min-width:0;}
+.reading-close h2{margin:0 0 .35rem;font-size:1.35rem;font-weight:740;letter-spacing:-.025em;}
+.reading-close p{margin:0;max-width:35rem;color:hsl(var(--muted-foreground));font-size:.86rem;}
+.reading-close-actions{flex:none;}
+.reading-close-actions .social{min-height:2.75rem;font-size:.82rem;white-space:nowrap;}
+.reading-close-primary{color:hsl(var(--primary-ink));border-color:hsl(var(--primary) / .32);background:hsl(var(--primary-soft));font-weight:650;}
+.reading-close + .site-footer{margin-top:2rem;}
+@media(max-width:900px){.reading-close{flex-direction:column;align-items:flex-start;}}
+@media(max-width:480px){.reading-close{padding:1.25rem 1.1rem;}.award-proof > summary{padding:.85rem .9rem;}.award-proof .award-gallery{margin:1rem .8rem .8rem;}}
 
 /* --- Footer --- */
 .site-footer{
