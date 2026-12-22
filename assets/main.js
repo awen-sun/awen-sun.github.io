@@ -234,10 +234,18 @@ function initResearchAtlas(){
     title.textContent = button.dataset.topic || "";
     status.textContent = button.dataset.status || "";
     summary.textContent = button.dataset.summary || "";
+    const detail = document.getElementById("atlasDetail");
+    if (detail){
+      detail.classList.remove("is-updated");
+      requestAnimationFrame(() => detail.classList.add("is-updated"));
+    }
     if (button.dataset.link){
       link.href = button.dataset.link;
-      link.textContent = button.dataset.linkLabel || "查看相关经历";
-      link.insertAdjacentHTML("beforeend", ' <span aria-hidden="true">↗</span>');
+      link.replaceChildren(document.createTextNode(button.dataset.linkLabel || "查看相关经历"));
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = " ↗";
+      link.append(arrow);
       link.hidden = false;
     } else {
       link.hidden = true;

@@ -493,3 +493,35 @@ html.dark .school-mark{background:hsl(0 0% 97%);box-shadow:0 0 0 1px hsl(var(--b
   .atlas-continuation{grid-template-columns:1fr;gap:.8rem;}
   .atlas-footer{flex-direction:column;gap:.45rem;}
 }
+
+
+/* --- Research atlas: six evidence-linked nodes across two parallel fields --- */
+.atlas-group{position:relative;overflow:hidden;border-radius:1rem;padding:1.25rem 1rem 1.4rem;background:radial-gradient(ellipse at 96% 0%,hsl(var(--primary) / .055),transparent 40%);}
+.atlas-group-head{align-items:center;}
+.atlas-group-head h3{font-size:1.12rem;}
+.atlas-group-tag{margin-left:auto;padding:.28rem .5rem;border:1px solid hsl(var(--primary) / .22);border-radius:99px;color:hsl(var(--primary));font:700 .58rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;}
+.atlas-nodes{position:relative;isolation:isolate;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;}
+.atlas-nodes::before{content:"";position:absolute;z-index:-1;top:2.55rem;left:5%;right:5%;height:1px;background:linear-gradient(90deg,transparent,hsl(var(--primary) / .28) 12%,hsl(var(--primary) / .28) 88%,transparent);}
+.atlas-node{position:relative;min-height:9rem;padding:1rem .95rem .9rem;border-radius:.95rem;}
+.atlas-node::before{content:"";position:absolute;top:.82rem;right:.82rem;width:.42rem;height:.42rem;border:1px solid hsl(var(--primary) / .45);border-radius:50%;background:hsl(var(--card));box-shadow:0 0 0 3px hsl(var(--primary) / .06);transition:background .2s ease,box-shadow .2s ease,transform .2s ease;}
+.atlas-node.is-selected::before{background:hsl(var(--primary));box-shadow:0 0 0 4px hsl(var(--primary) / .12);transform:scale(1.12);}
+.atlas-node:focus-visible{outline:3px solid hsl(var(--primary) / .35);outline-offset:3px;}
+.atlas-node strong{max-width:90%;font-size:.91rem;}
+.atlas-node-no{padding-right:1rem;}
+.atlas-node-status{font-size:.68rem;}
+.atlas-detail{margin-top:.85rem;transition:border-color .2s ease,box-shadow .2s ease;}
+.atlas-detail.is-updated{animation:atlasDetailIn .28s ease both;border-color:hsl(var(--primary) / .4);}
+@keyframes atlasDetailIn{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.atlas-nodes{grid-template-columns:repeat(2,minmax(0,1fr));}.atlas-nodes::before{display:none;}}
+@media(max-width:640px){
+  .atlas-group{padding:.95rem .7rem 1rem;}
+  .atlas-group-head{gap:.55rem;}
+  .atlas-group-head h3{font-size:1rem;}
+  .atlas-group-tag{font-size:.5rem;}
+  .atlas-nodes{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;}
+  .atlas-node{min-height:8.2rem;padding:.8rem .72rem;}
+  .atlas-node strong{font-size:.83rem;}
+  .atlas-node-status{font-size:.64rem;}
+}
+@media(max-width:360px){.atlas-nodes{grid-template-columns:1fr;}.atlas-node{min-height:6.8rem;}}
+@media(prefers-reduced-motion:reduce){.atlas-detail.is-updated{animation:none;}.atlas-node,.atlas-node::before{transition:none;}}
